@@ -6,6 +6,12 @@
 
 **Status:** the shot and test stills are done. The full clip hasn't been rendered.
 
+<!-- video -->
+[![The clip, moving](https://raw.githubusercontent.com/jamportz/arnold-sdf-kit/main/docs/video/rain-cloud.webp)](https://jamportz.github.io/arnold-sdf-kit/video/rain-cloud.mp4)
+
+[Play the video](https://jamportz.github.io/arnold-sdf-kit/video/rain-cloud.mp4): a small, rough test of the motion.
+<!-- /video -->
+
 ```bash
 python3 render.py rain-cloud 150      # from the white-table folder
 ```

@@ -6,6 +6,12 @@
 
 **Status:** finished, 240 frames. Three files, each building on the one before: heat and timing in [egg_heat.py](egg_heat.py), the shape of the white in [egg_white.py](egg_white.py), and the fat, foam, dirt and materials in [egg_shot.py](egg_shot.py).
 
+<!-- video -->
+[![The clip, moving](https://raw.githubusercontent.com/jamportz/arnold-sdf-kit/main/docs/video/egg.webp)](https://jamportz.github.io/arnold-sdf-kit/video/egg.mp4)
+
+[Play the video](https://jamportz.github.io/arnold-sdf-kit/video/egg.mp4): the finished clip.
+<!-- /video -->
+
 ```bash
 python3 render.py egg 200      # from the white-table folder
 ```

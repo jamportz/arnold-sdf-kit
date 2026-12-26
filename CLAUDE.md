@@ -12,3 +12,4 @@ To **use** the recipes, read `skills/arnold-sdf-kit/SKILL.md`. This file is for 
 - Commit the `.usda` files, so that a scene can be rendered without Python.
 - `claude plugin validate .` checks the plugin files.
 - `docs/` is the web page, one HTML file served by GitHub Pages from the `main` branch. Its opening uses the formulas of `sdf.h`, written again in JavaScript: change both together.
+- `docs/video/` holds the white-table clips and their moving previews. The pages link to them by full address, so that the skill stays small.

@@ -6,6 +6,12 @@
 
 **Status:** the shot and test stills are done, and a first version of the clip was rendered with softer light.
 
+<!-- video -->
+[![The clip, moving](https://raw.githubusercontent.com/jamportz/arnold-sdf-kit/main/docs/video/pencil.webp)](https://jamportz.github.io/arnold-sdf-kit/video/pencil.mp4)
+
+[Play the video](https://jamportz.github.io/arnold-sdf-kit/video/pencil.mp4): a first version, with softer light than the picture above.
+<!-- /video -->
+
 ```bash
 python3 render.py pencil 111      # from the white-table folder
 ```
