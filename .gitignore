@@ -3,3 +3,18 @@ out/
 __pycache__/
 *.pyc
 .DS_Store
+# white-table: built, rendered or simulated again by its scripts
+*.so
+skills/arnold-sdf-kit/examples/white-table/cache/
+skills/arnold-sdf-kit/examples/white-table/scenes/
+skills/arnold-sdf-kit/examples/white-table/*/run/
+skills/arnold-sdf-kit/examples/white-table/ice/f/
+skills/arnold-sdf-kit/examples/white-table/ice/film/
+skills/arnold-sdf-kit/examples/white-table/ice/melt
+skills/arnold-sdf-kit/examples/white-table/ice/puddle
+skills/arnold-sdf-kit/examples/white-table/velcro/run.npz
+skills/arnold-sdf-kit/examples/white-table/rain-cloud/ripple.npy
+skills/arnold-sdf-kit/examples/white-table/lock/two_raw.npz
+skills/arnold-sdf-kit/examples/white-table/shadow/wire_raw.npy
+skills/arnold-sdf-kit/examples/white-table/shadow/opt_*.json
+skills/arnold-sdf-kit/examples/white-table/writer/link_*.json

@@ -14,7 +14,7 @@ float weld(V3 p) {                                      // a post, welded to a s
 
 Nothing here was modelled by hand, scanned or downloaded. Every hard part is a distance function. Fibres and hoses are curves.
 
-There are two ways to use it. **Read it** as worked examples: ten small scenes, each explained with links to the exact lines. Or **install it as a Claude skill**, and Claude can model and render in Arnold in your own projects.
+There are two ways to use it. **Read it** as worked examples: ten small scenes and fourteen larger shots, each explained with links to the exact lines. Or **install it as a Claude skill**, and Claude can model and render in Arnold in your own projects.
 
 | | | |
 |---|---|---|
@@ -23,6 +23,12 @@ There are two ways to use it. **Read it** as worked examples: ten small scenes, 
 | [![](skills/arnold-sdf-kit/recipes/shaping/shaping.jpg)](skills/arnold-sdf-kit/recipes/shaping/README.md) **[Shaping](skills/arnold-sdf-kit/recipes/shaping/README.md)** | [![](skills/arnold-sdf-kit/recipes/taking-apart/taking-apart-labelled.jpg)](skills/arnold-sdf-kit/recipes/taking-apart/README.md) **[Taking apart](skills/arnold-sdf-kit/recipes/taking-apart/README.md)** | [![](skills/arnold-sdf-kit/recipes/light-mixer/light-mixer.jpg)](skills/arnold-sdf-kit/recipes/light-mixer/README.md) **[Light mixer](skills/arnold-sdf-kit/recipes/light-mixer/README.md)** |
 
 The ducks are [Crowd](skills/arnold-sdf-kit/recipes/crowd/README.md).
+
+## Fourteen shots, with the maths
+
+[![A water balloon, half its skin gone](skills/arnold-sdf-kit/examples/white-table/balloon/balloon.jpg)](skills/arnold-sdf-kit/examples/white-table/balloon/README.md)
+
+Larger examples for when something has to be worked out first: [a frying egg](skills/arnold-sdf-kit/examples/white-table/egg/README.md), [a bursting balloon](skills/arnold-sdf-kit/examples/white-table/balloon/README.md), [Velcro letting go](skills/arnold-sdf-kit/examples/white-table/velcro/README.md), [a sewing machine's stitch](skills/arnold-sdf-kit/examples/white-table/lock/README.md), [a machine that writes](skills/arnold-sdf-kit/examples/white-table/writer/README.md), [a wire that casts three pictures](skills/arnold-sdf-kit/examples/white-table/shadow/README.md) and more. Each page explains the equations and links to the code that solves them. [See all fourteen](skills/arnold-sdf-kit/examples/white-table/README.md).
 
 ## How it works
 
@@ -71,6 +77,7 @@ Leave out `draft` for final quality.
 | | |
 |---|---|
 | [recipes](skills/arnold-sdf-kit/recipes) | Ten recipes: `node.cpp` makes the shapes, `make.py` the scene |
+| [examples/white-table](skills/arnold-sdf-kit/examples/white-table) | Fourteen whole shots: their maths, simulations and scenes |
 | [lib](skills/arnold-sdf-kit/lib) | What they share: about 400 lines of C++ headers, a Python module over USD, and three scripts |
 | [docs/method.md](skills/arnold-sdf-kit/docs/method.md) | How it works, with the code explained |
 | [docs/toolkit.md](skills/arnold-sdf-kit/docs/toolkit.md) | Every function, on one page |
@@ -99,13 +106,15 @@ Every recipe was built and rendered in Arnold 7.5.4.3 on Linux on 26 December 20
 
 They used 2 to 7 samples a pixel and a threshold of 0.045, between `draft` and final.
 
+The [white-table shots](skills/arnold-sdf-kit/examples/white-table/README.md#checked) are held to a different standard, set out on their own page. Their code was compared with the working version scene by scene, but hasn't been rendered again since it was tidied for this repository.
+
 Not checked: Windows and macOS, GPU rendering, other versions of Arnold, and the full sizes and final samples that `make.py` writes without `draft`. The scripts are for Linux and macOS shells.
 
 The [faults](skills/arnold-sdf-kit/docs/faults.md) page says which entries were met here and which were carried over from earlier projects.
 
 ## Where it came from
 
-The methods come from [H5](https://github.com/jamportz/h5-arnold), an invented household robot, and from RYS, a robot cat. H5's repository is the large worked example: a whole character, his clothes and a crowd of 2,046.
+The recipes' methods come from [H5](https://github.com/jamportz/h5-arnold), an invented household robot, and from RYS, a robot cat. H5's repository is the large worked example: a whole character, his clothes and a crowd of 2,046.
 
 jamportz directed. Claude wrote the code and the words.
 
