@@ -26,9 +26,26 @@ The ducks are [Crowd](skills/arnold-sdf-kit/recipes/crowd/README.md).
 
 ## Fourteen shots, with the maths
 
-[![A water balloon, half its skin gone](skills/arnold-sdf-kit/examples/white-table/balloon/balloon.jpg)](skills/arnold-sdf-kit/examples/white-table/balloon/README.md)
+<p>
+<a href="skills/arnold-sdf-kit/examples/white-table/egg/README.md"><img src="skills/arnold-sdf-kit/examples/white-table/egg/egg.jpg" width="49%" alt="Frying egg" title="Frying egg"></a>
+<a href="skills/arnold-sdf-kit/examples/white-table/velcro/README.md"><img src="skills/arnold-sdf-kit/examples/white-table/velcro/velcro.jpg" width="49%" alt="Velcro" title="Velcro"></a>
+<a href="skills/arnold-sdf-kit/examples/white-table/balloon/README.md"><img src="skills/arnold-sdf-kit/examples/white-table/balloon/balloon.jpg" width="24%" alt="Water balloon" title="Water balloon"></a>
+<a href="skills/arnold-sdf-kit/examples/white-table/rain-cloud/README.md"><img src="skills/arnold-sdf-kit/examples/white-table/rain-cloud/rain-cloud.jpg" width="24%" alt="Rain cloud" title="Rain cloud"></a>
+<a href="skills/arnold-sdf-kit/examples/white-table/coffee/README.md"><img src="skills/arnold-sdf-kit/examples/white-table/coffee/coffee.jpg" width="24%" alt="Iced coffee" title="Iced coffee"></a>
+<a href="skills/arnold-sdf-kit/examples/white-table/ice/README.md"><img src="skills/arnold-sdf-kit/examples/white-table/ice/ice.jpg" width="24%" alt="Melting ice" title="Melting ice"></a>
+<a href="skills/arnold-sdf-kit/examples/white-table/snail/README.md"><img src="skills/arnold-sdf-kit/examples/white-table/snail/snail.jpg" width="24%" alt="Snail" title="Snail"></a>
+<a href="skills/arnold-sdf-kit/examples/white-table/ladybird/README.md"><img src="skills/arnold-sdf-kit/examples/white-table/ladybird/ladybird.jpg" width="24%" alt="Ladybird" title="Ladybird"></a>
+<a href="skills/arnold-sdf-kit/examples/white-table/writer/README.md"><img src="skills/arnold-sdf-kit/examples/white-table/writer/writer.jpg" width="24%" alt="Writing machine" title="Writing machine"></a>
+<a href="skills/arnold-sdf-kit/examples/white-table/lock/README.md"><img src="skills/arnold-sdf-kit/examples/white-table/lock/lock.jpg" width="24%" alt="Sewing close-up" title="Sewing close-up"></a>
+<a href="skills/arnold-sdf-kit/examples/white-table/stitch/README.md"><img src="skills/arnold-sdf-kit/examples/white-table/stitch/stitch.jpg" width="24%" alt="Sewing stitch" title="Sewing stitch"></a>
+<a href="skills/arnold-sdf-kit/examples/white-table/pencil/README.md"><img src="skills/arnold-sdf-kit/examples/white-table/pencil/pencil.jpg" width="24%" alt="Pencil sharpener" title="Pencil sharpener"></a>
+<a href="skills/arnold-sdf-kit/examples/white-table/hooks/README.md"><img src="skills/arnold-sdf-kit/examples/white-table/hooks/hooks.jpg" width="24%" alt="Hooks and loops" title="Hooks and loops"></a>
+<a href="skills/arnold-sdf-kit/examples/white-table/shadow/README.md"><img src="skills/arnold-sdf-kit/examples/white-table/shadow/shadow.jpg" width="24%" alt="Shadow sculpture" title="Shadow sculpture"></a>
+</p>
 
-Larger examples for when something has to be worked out first: [a frying egg](skills/arnold-sdf-kit/examples/white-table/egg/README.md), [a bursting balloon](skills/arnold-sdf-kit/examples/white-table/balloon/README.md), [Velcro letting go](skills/arnold-sdf-kit/examples/white-table/velcro/README.md), [a sewing machine's stitch](skills/arnold-sdf-kit/examples/white-table/lock/README.md), [a machine that writes](skills/arnold-sdf-kit/examples/white-table/writer/README.md), [a wire that casts three pictures](skills/arnold-sdf-kit/examples/white-table/shadow/README.md) and more. Each page explains the equations and links to the code that solves them. [See all fourteen](skills/arnold-sdf-kit/examples/white-table/README.md).
+[Frying egg](skills/arnold-sdf-kit/examples/white-table/egg/README.md) · [Velcro](skills/arnold-sdf-kit/examples/white-table/velcro/README.md) · [Water balloon](skills/arnold-sdf-kit/examples/white-table/balloon/README.md) · [Rain cloud](skills/arnold-sdf-kit/examples/white-table/rain-cloud/README.md) · [Iced coffee](skills/arnold-sdf-kit/examples/white-table/coffee/README.md) · [Melting ice](skills/arnold-sdf-kit/examples/white-table/ice/README.md) · [Snail](skills/arnold-sdf-kit/examples/white-table/snail/README.md) · [Ladybird](skills/arnold-sdf-kit/examples/white-table/ladybird/README.md) · [Writing machine](skills/arnold-sdf-kit/examples/white-table/writer/README.md) · [Sewing close-up](skills/arnold-sdf-kit/examples/white-table/lock/README.md) · [Sewing stitch](skills/arnold-sdf-kit/examples/white-table/stitch/README.md) · [Pencil sharpener](skills/arnold-sdf-kit/examples/white-table/pencil/README.md) · [Hooks and loops](skills/arnold-sdf-kit/examples/white-table/hooks/README.md) · [Shadow sculpture](skills/arnold-sdf-kit/examples/white-table/shadow/README.md)
+
+Larger examples, for when something has to be worked out first: heat, liquids, threads, gears, folding. Each page explains the equations and links to the code that solves them. [Start here](skills/arnold-sdf-kit/examples/white-table/README.md) to find the one you need.
 
 ## How it works
 

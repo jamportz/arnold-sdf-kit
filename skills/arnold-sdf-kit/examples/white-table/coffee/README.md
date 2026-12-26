@@ -1,14 +1,14 @@
 # Iced coffee
 
-![Iced coffee: frame 156](coffee.jpg)
+![Iced coffee: frame 101](coffee.jpg)
 
 **Cold milk falls through iced coffee, in a wet glass.**
 
-**Status: unfinished.** The simulation, glass, ice and dew are done. The milk still renders too dark, as you can see, and this is the newest attempt at lighting it. It is here for the fluid and for the nesting.
+**Status: unfinished.** The simulation, glass, ice and dew are done. The milk still renders too dark. The picture comes from an earlier try at the lighting and coffee colour, which looks better than what the code here gives today. It is here for the fluid and for the nesting.
 
 ```bash
 python3 coffee/pour.py 0.5 coffee/run      # the milk: 780 MB of frames, about 4 minutes on 16 cores
-python3 render.py coffee 156
+python3 render.py coffee 101
 ```
 
 `1.0` in place of `0.5` is quick and rough.
