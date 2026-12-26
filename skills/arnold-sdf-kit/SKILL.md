@@ -1,6 +1,6 @@
 ---
 name: arnold-sdf-kit
-description: Model with signed distance functions (SDFs) and render in Arnold - shapes as C++ functions meshed by an Arnold procedural, scenes in USD, OpenPBR and OSL materials, light, sampling, denoising - and work out what went wrong in a render. Use when someone wants to build, render, light, debug or speed up something in Arnold, kick, MtoA or arnold-usd from code, write an Arnold procedural or shader, use SDFs in a production renderer, or make liquids in glass, worn paint, cables, exploded views, crowds, knitting or settled objects.
+description: Model with signed distance functions (SDFs) and render in Arnold - shapes as C++ functions meshed by an Arnold procedural, scenes in USD, OpenPBR and OSL materials, light, sampling, denoising - and work out what went wrong in a render. Use when someone wants to build, render, light, debug or speed up something in Arnold, kick, MtoA or arnold-usd from code, write an Arnold procedural or shader, use SDFs in a production renderer, or make liquids in glass, worn paint, cables, exploded views, crowds, knitting or settled objects. Also when someone wants the maths and code behind a simulated or procedural shot - heat, melting, liquids, ripples, clouds, threads, elastic rods, gears, folding, spirals, shadow art.
 ---
 
 # Arnold SDF kit
@@ -34,6 +34,8 @@ Never download Arnold, enter a licence, or start paid machines without the perso
 | Exploded views, labels, line drawings | [taking-apart](recipes/taking-apart/README.md) | An axis, a table of parts, the toon shader |
 | Piles, spills, things at rest | [settled](recipes/settled/README.md) | A physics simulation in the renderer's units |
 | Relighting without a new render | [light-mixer](recipes/light-mixer/README.md) | Light groups, added up afterwards |
+
+**Nothing there fits, and something has to be worked out?** [examples/white-table](examples/white-table/README.md) holds fourteen whole shots with their maths: heat through an egg, a bursting balloon, milk in coffee, clouds, Velcro, sewing thread, cams and gears, folding wings, melting ice, shells, shavings, shadow sculpture. Its first table goes from a problem to the page that solves it. Read that one page and take the function you need, not the whole shot. They are in millimetres with z up, so turn the axes and divide by ten.
 
 Read when you need it:
 

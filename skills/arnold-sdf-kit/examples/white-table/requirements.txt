@@ -1,0 +1,13 @@
+numpy
+scipy
+numba
+shapely
+scikit-image
+mapbox_earcut
+manifold3d
+trimesh
+networkx
+matplotlib
+opencv-python-headless
+OpenEXR
+pillow

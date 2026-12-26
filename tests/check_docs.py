@@ -40,7 +40,7 @@ for doc in sorted(glob.glob(ROOT + '/**/*.md', recursive=True)):
         want = f'[`{name}`]({path}#L{d[0] + 1}-L{d[1] + 1})'
         if want != m[0] and not fix: say(f'`{name}` has moved in {path}'); faults += 1
         return want if fix else m[0]
-    text = re.sub(r'\[`([^`]+)`\]\(([^)#\s]+\.(?:h|cpp|py|sh))#L[\d\-L]*\)', link, text)
+    text = re.sub(r'\[`([^`]+)`\]\(([^)#\s]+\.(?:h|cpp|c|py|sh))#L[\d\-L]*\)', link, text)
 
     def block(m):
         global faults
