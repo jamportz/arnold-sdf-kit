@@ -1,0 +1,3004 @@
+#usda 1.0
+(
+    doc = "settled: 110 dice, where a physics simulation left them"
+    metersPerUnit = 0.01
+    renderSettingsPrimPath = "/Render/settings"
+    upAxis = "Y"
+)
+
+def "looks"
+{
+    def Material "ivory"
+    {
+        token outputs:arnold:surface.connect = </looks/ivory/surface.outputs:out>
+
+        def Shader "surface"
+        {
+            uniform token info:id = "arnold:openpbr_surface"
+            color3f inputs:base_color = (0.84, 0.79, 0.68)
+            float inputs:coat_roughness = 0.04
+            float inputs:coat_weight = 0.4
+            float inputs:specular_roughness = 0.14
+            color3f inputs:subsurface_color = (0.84, 0.79, 0.68)
+            float inputs:subsurface_radius = 0.12
+            float inputs:subsurface_weight = 0.35
+            token outputs:out
+        }
+    }
+
+    def Material "red"
+    {
+        token outputs:arnold:surface.connect = </looks/red/surface.outputs:out>
+
+        def Shader "surface"
+        {
+            uniform token info:id = "arnold:openpbr_surface"
+            color3f inputs:base_color = (0.55, 0.022, 0.018)
+            float inputs:coat_roughness = 0.04
+            float inputs:coat_weight = 0.4
+            float inputs:specular_roughness = 0.14
+            color3f inputs:subsurface_color = (0.55, 0.022, 0.018)
+            float inputs:subsurface_radius = 0.12
+            float inputs:subsurface_weight = 0.35
+            token outputs:out
+        }
+    }
+
+    def Material "green"
+    {
+        token outputs:arnold:surface.connect = </looks/green/surface.outputs:out>
+
+        def Shader "surface"
+        {
+            uniform token info:id = "arnold:openpbr_surface"
+            color3f inputs:base_color = (0.02, 0.17, 0.1)
+            float inputs:coat_roughness = 0.04
+            float inputs:coat_weight = 0.4
+            float inputs:specular_roughness = 0.14
+            color3f inputs:subsurface_color = (0.02, 0.17, 0.1)
+            float inputs:subsurface_radius = 0.12
+            float inputs:subsurface_weight = 0.35
+            token outputs:out
+        }
+    }
+
+    def Material "ink"
+    {
+        token outputs:arnold:surface.connect = </looks/ink/surface.outputs:out>
+
+        def Shader "surface"
+        {
+            uniform token info:id = "arnold:openpbr_surface"
+            color3f inputs:base_color = (0.012, 0.012, 0.014)
+            float inputs:specular_roughness = 0.3
+            token outputs:out
+        }
+    }
+
+    def Material "white"
+    {
+        token outputs:arnold:surface.connect = </looks/white/surface.outputs:out>
+
+        def Shader "surface"
+        {
+            uniform token info:id = "arnold:openpbr_surface"
+            color3f inputs:base_color = (0.85, 0.84, 0.8)
+            float inputs:specular_roughness = 0.3
+            token outputs:out
+        }
+    }
+
+    def Material "leather"
+    {
+        token outputs:arnold:surface.connect = </looks/leather/surface.outputs:out>
+
+        def Shader "surface"
+        {
+            uniform token info:id = "arnold:openpbr_surface"
+            color3f inputs:base_color = (0.075, 0.032, 0.016)
+            float inputs:specular_roughness = 0.38
+            token outputs:out
+        }
+    }
+
+    def Material "felt"
+    {
+        token outputs:arnold:surface.connect = </looks/felt/surface.outputs:out>
+
+        def Shader "surface"
+        {
+            uniform token info:id = "arnold:openpbr_surface"
+            color3f inputs:base_color = (0.045, 0.075, 0.1)
+            color3f inputs:fuzz_color = (0.2, 0.3, 0.4)
+            float inputs:fuzz_weight = 0.6
+            float inputs:specular_roughness = 0.8
+            token outputs:out
+        }
+    }
+
+    def Material "paper"
+    {
+        token outputs:arnold:surface.connect = </looks/paper/surface.outputs:out>
+
+        def Shader "surface"
+        {
+            uniform token info:id = "arnold:openpbr_surface"
+            color3f inputs:base_color = (0.42, 0.37, 0.31)
+            float inputs:specular_roughness = 0.55
+            token outputs:out
+        }
+    }
+}
+
+def "dice"
+{
+    def ArnoldProceduralCustom "die_0" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/green>
+        matrix4d xformOp:transform = ( (-1, 0.00004, -0.00193, 0), (0.00193, 0.00011, -1, 0), (-0.00004, -1, -0.00011, 0), (-2.5159, 0.7996, 4.6984, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_0" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (-1, 0.00004, -0.00193, 0), (0.00193, 0.00011, -1, 0), (-0.00004, -1, -0.00011, 0), (-2.5159, 0.7996, 4.6984, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_1" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0.682, -0, 0.73135, 0), (0.00002, -1, -0.00003, 0), (0.73135, 0.00003, -0.682, 0), (3.1949, 0.7997, -3.3053, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_1" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0.682, -0, 0.73135, 0), (0.00002, -1, -0.00003, 0), (0.73135, 0.00003, -0.682, 0), (3.1949, 0.7997, -3.3053, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_2" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0.11968, 0.00006, 0.99281, 0), (0.00027, -1, 0.00003, 0), (0.99281, 0.00027, -0.11968, 0), (-4.5104, 0.7993, -1.2201, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_2" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0.11968, 0.00006, 0.99281, 0), (0.00027, -1, 0.00003, 0), (0.99281, 0.00027, -0.11968, 0), (-4.5104, 0.7993, -1.2201, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_3" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0.28622, 0.00009, 0.95816, 0), (-0.95816, -0.00001, 0.28622, 0), (0.00004, -1, 0.00009, 0), (-0.549, 0.7996, -3.4141, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_3" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0.28622, 0.00009, 0.95816, 0), (-0.95816, -0.00001, 0.28622, 0), (0.00004, -1, 0.00009, 0), (-0.549, 0.7996, -3.4141, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_4" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0.02557, -0.00005, 0.99967, 0), (0.00012, -1, -0.00005, 0), (0.99967, 0.00012, -0.02557, 0), (-4.1775, 0.7995, 4.1102, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_4" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0.02557, -0.00005, 0.99967, 0), (0.00012, -1, -0.00005, 0), (0.99967, 0.00012, -0.02557, 0), (-4.1775, 0.7995, 4.1102, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_5" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/green>
+        matrix4d xformOp:transform = ( (0.67689, -0.00004, 0.73608, 0), (-0.00016, -1, 0.0001, 0), (0.73608, -0.00018, -0.67689, 0), (4.0618, 0.7995, 1.3653, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_5" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (0.67689, -0.00004, 0.73608, 0), (-0.00016, -1, 0.0001, 0), (0.73608, -0.00018, -0.67689, 0), (4.0618, 0.7995, 1.3653, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_6" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0.95228, 0.00001, -0.30523, 0), (0.30523, -0.00022, 0.95228, 0), (-0.00006, -1, -0.00021, 0), (-5.9909, 0.7994, 4.4941, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_6" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0.95228, 0.00001, -0.30523, 0), (0.30523, -0.00022, 0.95228, 0), (-0.00006, -1, -0.00021, 0), (-5.9909, 0.7994, 4.4941, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_7" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0.00008, -1, 0.00006, 0), (0.19299, -0.00007, -0.9812, 0), (0.9812, -0.00007, 0.19299, 0), (-2.6163, 0.7996, -2.9759, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_7" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0.00008, -1, 0.00006, 0), (0.19299, -0.00007, -0.9812, 0), (0.9812, -0.00007, 0.19299, 0), (-2.6163, 0.7996, -2.9759, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_8" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0.78373, 0.00019, -0.6211, 0), (0.6211, -0.00004, -0.78373, 0), (-0.00017, -1, -0.00009, 0), (1.6235, 0.7996, -2.4667, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_8" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0.78373, 0.00019, -0.6211, 0), (0.6211, -0.00004, -0.78373, 0), (-0.00017, -1, -0.00009, 0), (1.6235, 0.7996, -2.4667, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_9" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/red>
+        matrix4d xformOp:transform = ( (-0.00007, 1, -0.00001, 0), (-0.01395, 0.00001, 0.9999, 0), (0.9999, 0.00007, 0.01395, 0), (6.1889, 0.7995, -1.6847, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_9" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (-0.00007, 1, -0.00001, 0), (-0.01395, 0.00001, 0.9999, 0), (0.9999, 0.00007, 0.01395, 0), (6.1889, 0.7995, -1.6847, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_10" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/green>
+        matrix4d xformOp:transform = ( (-0.00028, -1, -0.00004, 0), (0.78677, -0.00024, 0.61724, 0), (-0.61724, 0.00014, 0.78677, 0), (1.0218, 0.7994, -0.9005, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_10" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (-0.00028, -1, -0.00004, 0), (0.78677, -0.00024, 0.61724, 0), (-0.61724, 0.00014, 0.78677, 0), (1.0218, 0.7994, -0.9005, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_11" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/red>
+        matrix4d xformOp:transform = ( (0.02113, -0.00007, 0.99978, 0), (0.99978, 0.00011, -0.02113, 0), (-0.00011, 1, 0.00007, 0), (-2.6, 0.7997, 3.0791, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_11" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (0.02113, -0.00007, 0.99978, 0), (0.99978, 0.00011, -0.02113, 0), (-0.00011, 1, 0.00007, 0), (-2.6, 0.7997, 3.0791, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_12" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/green>
+        matrix4d xformOp:transform = ( (-0.67698, 0.0001, -0.73601, 0), (0.00021, 1, -0.00005, 0), (0.73601, -0.00019, -0.67698, 0), (3.0319, 0.7993, 2.6088, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_12" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (-0.67698, 0.0001, -0.73601, 0), (0.00021, 1, -0.00005, 0), (0.73601, -0.00019, -0.67698, 0), (3.0319, 0.7993, 2.6088, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_13" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0.00007, -1, 0.00008, 0), (-0.05719, -0.00007, -0.99836, 0), (0.99836, -0.00007, -0.05719, 0), (-6.1556, 0.7997, -4.3424, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_13" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0.00007, -1, 0.00008, 0), (-0.05719, -0.00007, -0.99836, 0), (0.99836, -0.00007, -0.05719, 0), (-6.1556, 0.7997, -4.3424, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_14" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/green>
+        matrix4d xformOp:transform = ( (0.00003, -1, -0.00005, 0), (1, 0.00003, -0.00253, 0), (0.00253, -0.00005, 1, 0), (-6.1982, 0.7996, 0.7247, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_14" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (0.00003, -1, -0.00005, 0), (1, 0.00003, -0.00253, 0), (0.00253, -0.00005, 1, 0), (-6.1982, 0.7996, 0.7247, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_15" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0.84059, 0, 0.54167, 0), (0, 1, -0, 0), (-0.54167, 0, 0.84059, 0), (0.0794, 0.4998, 11.5091, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_15" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0.84059, 0, 0.54167, 0), (0, 1, -0, 0), (-0.54167, 0, 0.84059, 0), (0.0794, 0.4998, 11.5091, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_16" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0.97775, -0.0001, 0.20976, 0), (-0.00009, -1, -0.00007, 0), (0.20976, 0.00005, -0.97775, 0), (-0.7668, 0.7995, 4.5263, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_16" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0.97775, -0.0001, 0.20976, 0), (-0.00009, -1, -0.00007, 0), (0.20976, 0.00005, -0.97775, 0), (-0.7668, 0.7995, 4.5263, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_17" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0.00008, -1, 0, 0), (0.71601, 0.00006, 0.69809, 0), (-0.69809, -0.00005, 0.71601, 0), (4.2618, 0.7995, -1.9803, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_17" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0.00008, -1, 0, 0), (0.71601, 0.00006, 0.69809, 0), (-0.69809, -0.00005, 0.71601, 0), (4.2618, 0.7995, -1.9803, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_18" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0.00005, -1, -0.00003, 0), (0.99985, -0.00005, 0.0174, 0), (-0.0174, -0.00003, 0.99985, 0), (6.1863, 0.7996, 2.8937, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_18" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0.00005, -1, -0.00003, 0), (0.99985, -0.00005, 0.0174, 0), (-0.0174, -0.00003, 0.99985, 0), (6.1863, 0.7996, 2.8937, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_19" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/red>
+        matrix4d xformOp:transform = ( (-0.73765, -0.00003, 0.67519, 0), (0.00006, 1, 0.00011, 0), (-0.67519, 0.00012, -0.73765, 0), (5.7293, 0.7996, 0.2493, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_19" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (-0.73765, -0.00003, 0.67519, 0), (0.00006, 1, 0.00011, 0), (-0.67519, 0.00012, -0.73765, 0), (5.7293, 0.7996, 0.2493, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_20" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-1, 0.00001, 0.00263, 0), (-0.00263, 0.00016, -1, 0), (-0.00001, -1, -0.00016, 0), (-6.1906, 0.7993, 2.3246, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_20" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-1, 0.00001, 0.00263, 0), (-0.00263, 0.00016, -1, 0), (-0.00001, -1, -0.00016, 0), (-6.1906, 0.7993, 2.3246, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_21" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0.00012, -1, -0.00005, 0), (0.17018, 0.00007, -0.98541, 0), (0.98541, 0.00011, 0.17018, 0), (-1.5734, 0.7989, 1.4107, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_21" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0.00012, -1, -0.00005, 0), (0.17018, 0.00007, -0.98541, 0), (0.98541, 0.00011, 0.17018, 0), (-1.5734, 0.7989, 1.4107, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_22" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0.6483, -0.0001, -0.76138, 0), (-0.00014, -1, 0, 0), (-0.76138, 0.00011, -0.6483, 0), (3.2009, 0.7996, -0.1405, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_22" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0.6483, -0.0001, -0.76138, 0), (-0.00014, -1, 0, 0), (-0.76138, 0.00011, -0.6483, 0), (3.2009, 0.7996, -0.1405, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_23" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0.1922, 0.00002, -0.98136, 0), (0.00001, -1, -0.00002, 0), (-0.98136, -0, -0.1922, 0), (-2.2447, 0.7996, -4.5382, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_23" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0.1922, 0.00002, -0.98136, 0), (0.00001, -1, -0.00002, 0), (-0.98136, -0, -0.1922, 0), (-2.2447, 0.7996, -4.5382, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_24" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/red>
+        matrix4d xformOp:transform = ( (-0.72406, -0.6059, -0.32958, 0), (0.55146, -0.79554, 0.25101, 0), (-0.41428, -0.00001, 0.91015, 0), (0.7585, 1.1207, 2.3667, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_24" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (-0.72406, -0.6059, -0.32958, 0), (0.55146, -0.79554, 0.25101, 0), (-0.41428, -0.00001, 0.91015, 0), (0.7585, 1.1207, 2.3667, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_25" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0.00001, 1, -0, 0), (-0.00001, 0, 1, 0), (1, 0.00001, 0.00001, 0), (6.2001, 2.3992, -1.6941, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_25" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0.00001, 1, -0, 0), (-0.00001, 0, 1, 0), (1, 0.00001, 0.00001, 0), (6.2001, 2.3992, -1.6941, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_26" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/red>
+        matrix4d xformOp:transform = ( (0.00003, -1, 0.00006, 0), (-0.2835, -0.00007, -0.95897, 0), (0.95897, 0.00001, -0.2835, 0), (1.3065, 0.7996, -4.4528, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_26" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (0.00003, -1, 0.00006, 0), (-0.2835, -0.00007, -0.95897, 0), (0.95897, 0.00001, -0.2835, 0), (1.3065, 0.7996, -4.4528, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_27" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/red>
+        matrix4d xformOp:transform = ( (-0.06556, -0.00015, 0.99785, 0), (-0.00021, 1, 0.00014, 0), (-0.99785, -0.0002, -0.06556, 0), (-4.5325, 0.7995, 2.2067, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_27" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (-0.06556, -0.00015, 0.99785, 0), (-0.00021, 1, 0.00014, 0), (-0.99785, -0.0002, -0.06556, 0), (-4.5325, 0.7995, 2.2067, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_28" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/green>
+        matrix4d xformOp:transform = ( (-0.00004, -1, -0.00041, 0), (-0.0048, 0.00041, -0.99999, 0), (0.99999, -0.00004, -0.0048, 0), (-6.1961, 2.399, 4.6749, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_28" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (-0.00004, -1, -0.00041, 0), (-0.0048, 0.00041, -0.99999, 0), (0.99999, -0.00004, -0.0048, 0), (-6.1961, 2.399, 4.6749, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_29" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0.10877, 0, -0.99407, 0), (-0.99407, 0, 0.10877, 0), (0, 1, 0, 0), (-2.1351, 0.4998, -18.5368, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_29" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0.10877, 0, -0.99407, 0), (-0.99407, 0, 0.10877, 0), (0, 1, 0, 0), (-2.1351, 0.4998, -18.5368, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_30" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0.85487, 0.00005, -0.51884, 0), (0.00006, -1, -0.00001, 0), (-0.51884, -0.00002, -0.85487, 0), (4.2549, 0.7995, 4.3932, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_30" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0.85487, 0.00005, -0.51884, 0), (0.00006, -1, -0.00001, 0), (-0.51884, -0.00002, -0.85487, 0), (4.2549, 0.7995, 4.3932, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_31" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/red>
+        matrix4d xformOp:transform = ( (0.00007, 1, -0.00003, 0), (0.61728, -0.00002, 0.78674, 0), (0.78674, -0.00008, -0.61728, 0), (-4.2409, 0.7996, -4.3772, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_31" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (0.00007, 1, -0.00003, 0), (0.61728, -0.00002, 0.78674, 0), (0.78674, -0.00008, -0.61728, 0), (-4.2409, 0.7996, -4.3772, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_32" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/green>
+        matrix4d xformOp:transform = ( (0, -1, -0, 0), (-0.43518, 0, -0.90035, 0), (0.90035, 0, -0.43518, 0), (10.9348, 0.4998, 4.1342, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_32" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (0, -1, -0, 0), (-0.43518, 0, -0.90035, 0), (0.90035, 0, -0.43518, 0), (10.9348, 0.4998, 4.1342, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_33" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/green>
+        matrix4d xformOp:transform = ( (0.55723, 0.00019, -0.83036, 0), (-0.83036, -0.00005, -0.55723, 0), (-0.00015, 1, 0.00013, 0), (-2.3062, 0.7995, -0.9809, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_33" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (0.55723, 0.00019, -0.83036, 0), (-0.83036, -0.00005, -0.55723, 0), (-0.00015, 1, 0.00013, 0), (-2.3062, 0.7995, -0.9809, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_34" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/green>
+        matrix4d xformOp:transform = ( (0.18316, 0, 0.98308, 0), (-0.98308, 0, 0.18316, 0), (0, -1, 0, 0), (2.3107, 0.4998, 12.265, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_34" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (0.18316, 0, 0.98308, 0), (-0.98308, 0, 0.18316, 0), (0, -1, 0, 0), (2.3107, 0.4998, 12.265, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_35" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/red>
+        matrix4d xformOp:transform = ( (-0, -1, -0, 0), (0.43226, 0, -0.90175, 0), (0.90175, -0, 0.43226, 0), (14.1241, 0.4998, -10.5824, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_35" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (-0, -1, -0, 0), (0.43226, 0, -0.90175, 0), (0.90175, -0, 0.43226, 0), (14.1241, 0.4998, -10.5824, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_36" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0.73259, 0.00003, 0.68067, 0), (0.00003, -1, 0.00001, 0), (0.68067, 0.00001, -0.73259, 0), (5.2393, 2.3995, -4.2168, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_36" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0.73259, 0.00003, 0.68067, 0), (0.00003, -1, 0.00001, 0), (0.68067, 0.00001, -0.73259, 0), (5.2393, 2.3995, -4.2168, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_37" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0.0002, 1, -0.00001, 0), (-0.5055, 0.00011, 0.86283, 0), (0.86283, -0.00017, 0.5055, 0), (1.9331, 0.7997, 1.067, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_37" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0.0002, 1, -0.00001, 0), (-0.5055, 0.00011, 0.86283, 0), (0.86283, -0.00017, 0.5055, 0), (1.9331, 0.7997, 1.067, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_38" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0.00004, 1, 0.00001, 0), (0.1549, 0.00001, -0.98793, 0), (-0.98793, 0.00004, -0.1549, 0), (4.6303, 0.7997, -4.5858, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_38" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0.00004, 1, 0.00001, 0), (0.1549, 0.00001, -0.98793, 0), (-0.98793, 0.00004, -0.1549, 0), (4.6303, 0.7997, -4.5858, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_39" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0.88534, -0, -0.46494, 0), (0, -1, 0, 0), (-0.46494, 0, 0.88534, 0), (-9.2688, 0.4998, 11.1017, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_39" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0.88534, -0, -0.46494, 0), (0, -1, 0, 0), (-0.46494, 0, 0.88534, 0), (-9.2688, 0.4998, 11.1017, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_40" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0.49801, -0.60357, 0.62264, 0), (-0.83934, -0.51596, 0.17118, 0), (0.21794, -0.60785, -0.76356, 0), (-4.8203, 2.2663, -2.8658, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_40" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0.49801, -0.60357, 0.62264, 0), (-0.83934, -0.51596, 0.17118, 0), (0.21794, -0.60785, -0.76356, 0), (-4.8203, 2.2663, -2.8658, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_41" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0.98647, -0.00004, -0.16395, 0), (-0.16395, 0.00003, 0.98647, 0), (-0.00004, 1, -0.00004, 0), (6.0797, 0.7997, -3.5026, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_41" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0.98647, -0.00004, -0.16395, 0), (-0.16395, 0.00003, 0.98647, 0), (-0.00004, 1, -0.00004, 0), (6.0797, 0.7997, -3.5026, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_42" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0, 1, -0, 0), (-0.58561, -0, -0.81059, 0), (-0.81059, -0, 0.58561, 0), (-4.2883, 0.4998, 11.0121, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_42" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0, 1, -0, 0), (-0.58561, -0, -0.81059, 0), (-0.81059, -0, 0.58561, 0), (-4.2883, 0.4998, 11.0121, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_43" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0, 0.00007, 1, 0), (-1, 0.00009, -0, 0), (-0.00009, -1, 0.00007, 0), (-3.4051, 2.3994, -4.7002, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_43" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0, 0.00007, 1, 0), (-1, 0.00009, -0, 0), (-0.00009, -1, 0.00007, 0), (-3.4051, 2.3994, -4.7002, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_44" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/red>
+        matrix4d xformOp:transform = ( (0.2117, -0.25261, -0.94413, 0), (-0.848, 0.43278, -0.30594, 0), (0.48588, 0.86538, -0.12259, 0), (4.7197, 2.4528, 2.8064, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_44" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (0.2117, -0.25261, -0.94413, 0), (-0.848, 0.43278, -0.30594, 0), (0.48588, 0.86538, -0.12259, 0), (4.7197, 2.4528, 2.8064, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_45" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/green>
+        matrix4d xformOp:transform = ( (-0.98435, 0, -0.1762, 0), (0, -1, -0, 0), (-0.1762, -0, 0.98435, 0), (-15.7131, 0.4998, 0.9832, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_45" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (-0.98435, 0, -0.1762, 0), (0, -1, -0, 0), (-0.1762, -0, 0.98435, 0), (-15.7131, 0.4998, 0.9832, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_46" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/green>
+        matrix4d xformOp:transform = ( (0.3302, 0.00019, -0.94391, 0), (-0.94391, 0.00021, -0.3302, 0), (0.00014, 1, 0.00025, 0), (1.6319, 2.3993, -2.4557, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_46" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (0.3302, 0.00019, -0.94391, 0), (-0.94391, 0.00021, -0.3302, 0), (0.00014, 1, 0.00025, 0), (1.6319, 2.3993, -2.4557, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_47" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/red>
+        matrix4d xformOp:transform = ( (-0.00033, 1, -0.00027, 0), (-0.68325, -0.00002, 0.73019, 0), (0.73019, 0.00043, 0.68324, 0), (4.2695, 2.3989, -1.4318, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_47" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (-0.00033, 1, -0.00027, 0), (-0.68325, -0.00002, 0.73019, 0), (0.73019, 0.00043, 0.68324, 0), (4.2695, 2.3989, -1.4318, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_48" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/green>
+        matrix4d xformOp:transform = ( (-1, -0.00008, -0.00003, 0), (0.00003, -0.00006, -1, 0), (0.00008, -1, 0.00006, 0), (-6.2001, 0.7997, -2.2472, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_48" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (-1, -0.00008, -0.00003, 0), (0.00003, -0.00006, -1, 0), (0.00008, -1, 0.00006, 0), (-6.2001, 0.7997, -2.2472, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_49" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0.00401, -0.4626, 0.88656, 0), (-0.00787, 0.88652, 0.46262, 0), (-0.99996, -0.00883, -0.00009, 0), (6.1906, 2.1217, 4.4209, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_49" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0.00401, -0.4626, 0.88656, 0), (-0.00787, 0.88652, 0.46262, 0), (-0.99996, -0.00883, -0.00009, 0), (6.1906, 2.1217, 4.4209, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_50" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/green>
+        matrix4d xformOp:transform = ( (-0.7999, -0, -0.60014, 0), (-0, 1, -0, 0), (0.60014, 0, -0.7999, 0), (5.9409, 0.4998, -14.6506, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_50" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (-0.7999, -0, -0.60014, 0), (-0, 1, -0, 0), (0.60014, 0, -0.7999, 0), (5.9409, 0.4998, -14.6506, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_51" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/green>
+        matrix4d xformOp:transform = ( (-0.93597, 0, 0.35209, 0), (0, 1, -0, 0), (-0.35209, -0, -0.93597, 0), (9.4228, 0.4998, -6.7206, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_51" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (-0.93597, 0, 0.35209, 0), (0, 1, -0, 0), (-0.35209, -0, -0.93597, 0), (9.4228, 0.4998, -6.7206, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_52" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0.12765, -0.00004, -0.99182, 0), (-0.00027, 1, -0.00007, 0), (0.99182, 0.00027, 0.12765, 0), (-4.3641, 2.3992, 2.8738, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_52" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0.12765, -0.00004, -0.99182, 0), (-0.00027, 1, -0.00007, 0), (0.99182, 0.00027, 0.12765, 0), (-4.3641, 2.3992, 2.8738, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_53" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0.07378, 0.26772, -0.96067, 0), (0.99706, 0.00003, -0.07657, 0), (-0.02047, -0.9635, -0.26694, 0), (-2.1363, 2.584, 4.6071, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_53" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0.07378, 0.26772, -0.96067, 0), (0.99706, 0.00003, -0.07657, 0), (-0.02047, -0.9635, -0.26694, 0), (-2.1363, 2.584, 4.6071, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_54" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0.0002, -1, 0.00001, 0), (0.96707, -0.0002, -0.25452, 0), (0.25452, -0.00004, 0.96707, 0), (3.3615, 2.3993, 0.3244, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_54" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0.0002, -1, 0.00001, 0), (0.96707, -0.0002, -0.25452, 0), (0.25452, -0.00004, 0.96707, 0), (3.3615, 2.3993, 0.3244, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_55" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/red>
+        matrix4d xformOp:transform = ( (0.47985, 0, 0.87735, 0), (0, -1, -0, 0), (0.87735, 0, -0.47985, 0), (2.3258, 0.4998, 9.7297, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_55" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (0.47985, 0, 0.87735, 0), (0, -1, -0, 0), (0.87735, 0, -0.47985, 0), (2.3258, 0.4998, 9.7297, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_56" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/red>
+        matrix4d xformOp:transform = ( (-0, 1, 0, 0), (-0.84733, 0, -0.53106, 0), (-0.53106, -0, 0.84733, 0), (6.3139, 0.4998, -17.0516, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_56" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (-0, 1, 0, 0), (-0.84733, 0, -0.53106, 0), (-0.53106, -0, 0.84733, 0), (6.3139, 0.4998, -17.0516, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_57" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0.00211, 0.72295, -0.6909, 0), (0.99906, 0.03144, 0.02984, 0), (0.04329, -0.69019, -0.72233, 0), (-6.1663, 2.0678, -0.7422, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_57" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0.00211, 0.72295, -0.6909, 0), (0.99906, 0.03144, 0.02984, 0), (0.04329, -0.69019, -0.72233, 0), (-6.1663, 2.0678, -0.7422, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_58" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0.77673, 0.00012, -0.62983, 0), (0.0001, 1, 0.00006, 0), (0.62983, -0.00002, -0.77673, 0), (-1.9742, 2.3993, -3.4087, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_58" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0.77673, 0.00012, -0.62983, 0), (0.0001, 1, 0.00006, 0), (0.62983, -0.00002, -0.77673, 0), (-1.9742, 2.3993, -3.4087, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_59" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0.27069, 0, 0.96267, 0), (0.96267, 0, -0.27069, 0), (-0, 1, -0, 0), (13.92, 0.4998, 4.4444, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_59" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0.27069, 0, 0.96267, 0), (0.96267, 0, -0.27069, 0), (-0, 1, -0, 0), (13.92, 0.4998, 4.4444, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_60" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/green>
+        matrix4d xformOp:transform = ( (-0, 1, 0, 0), (0.80828, -0, 0.5888, 0), (0.5888, 0, -0.80828, 0), (-4.3335, 0.4998, -18.5383, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_60" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (-0, 1, 0, 0), (0.80828, -0, 0.5888, 0), (0.5888, 0, -0.80828, 0), (-4.3335, 0.4998, -18.5383, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_61" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0.26468, -0.37911, -0.88669, 0), (-0.73386, 0.6757, -0.06984, 0), (0.62561, 0.63223, -0.45706, 0), (-0.6673, 1.9207, -1.7796, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_61" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0.26468, -0.37911, -0.88669, 0), (-0.73386, 0.6757, -0.06984, 0), (0.62561, 0.63223, -0.45706, 0), (-0.6673, 1.9207, -1.7796, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_62" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0.83192, -0, 0.5549, 0), (0.5549, 0, -0.83192, 0), (-0, 1, 0, 0), (7.5998, 0.4998, 15.5881, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_62" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0.83192, -0, 0.5549, 0), (0.5549, 0, -0.83192, 0), (-0, 1, 0, 0), (7.5998, 0.4998, 15.5881, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_63" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/green>
+        matrix4d xformOp:transform = ( (-0, 1, 0, 0), (-0.93935, -0, -0.34297, 0), (-0.34297, -0, 0.93935, 0), (-14.2356, 0.4998, -7.7802, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_63" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (-0, 1, 0, 0), (-0.93935, -0, -0.34297, 0), (-0.34297, -0, 0.93935, 0), (-14.2356, 0.4998, -7.7802, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_64" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0.00011, -1, -0.00029, 0), (0.00019, -0.00029, 1, 0), (-1, 0.00011, 0.00019, 0), (-4.5923, 2.3989, 4.6709, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_64" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0.00011, -1, -0.00029, 0), (0.00019, -0.00029, 1, 0), (-1, 0.00011, 0.00019, 0), (-4.5923, 2.3989, 4.6709, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_65" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/red>
+        matrix4d xformOp:transform = ( (0.96888, -0.24715, -0.01353, 0), (0.24752, 0.96744, 0.05296, 0), (0, -0.05466, 0.99851, 0), (0.0971, 2.4047, 4.6885, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_65" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (0.96888, -0.24715, -0.01353, 0), (0.24752, 0.96744, 0.05296, 0), (0, -0.05466, 0.99851, 0), (0.0971, 2.4047, 4.6885, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_66" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0.40013, -0, 0.91646, 0), (-0, 1, 0, 0), (-0.91646, -0, 0.40013, 0), (4.7813, 0.4998, 14.691, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_66" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0.40013, -0, 0.91646, 0), (-0, 1, 0, 0), (-0.91646, -0, 0.40013, 0), (4.7813, 0.4998, 14.691, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_67" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/green>
+        matrix4d xformOp:transform = ( (-0.99558, 0.09162, 0.02038, 0), (-0.04745, -0.67861, 0.73296, 0), (0.08099, 0.72876, 0.67996, 0), (-4.5001, 1.8211, 0.5214, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_67" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (-0.99558, 0.09162, 0.02038, 0), (-0.04745, -0.67861, 0.73296, 0), (0.08099, 0.72876, 0.67996, 0), (-4.5001, 1.8211, 0.5214, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_68" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0.92085, 0, 0.38992, 0), (-0, 1, 0, 0), (-0.38992, -0, 0.92085, 0), (11.0442, 0.4998, 15.7371, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_68" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0.92085, 0, 0.38992, 0), (-0, 1, 0, 0), (-0.38992, -0, 0.92085, 0), (11.0442, 0.4998, 15.7371, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_69" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/red>
+        matrix4d xformOp:transform = ( (-0.98888, -0, 0.14871, 0), (0, -1, -0, 0), (0.14871, -0, 0.98888, 0), (8.9071, 0.4998, -15.8591, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_69" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (-0.98888, -0, 0.14871, 0), (0, -1, -0, 0), (0.14871, -0, 0.98888, 0), (8.9071, 0.4998, -15.8591, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_70" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0.37755, 0.9237, -0.06504, 0), (-0.39129, -0.09548, 0.9153, 0), (0.83925, 0.37102, 0.39749, 0), (-2.7439, 2.3019, 1.1976, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_70" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0.37755, 0.9237, -0.06504, 0), (-0.39129, -0.09548, 0.9153, 0), (0.83925, 0.37102, 0.39749, 0), (-2.7439, 2.3019, 1.1976, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_71" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0.60221, -0, -0.79834, 0), (-0.79834, 0, 0.60221, 0), (0, 1, -0, 0), (-8.1807, 0.4998, -7.3911, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_71" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0.60221, -0, -0.79834, 0), (-0.79834, 0, 0.60221, 0), (0, 1, -0, 0), (-8.1807, 0.4998, -7.3911, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_72" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0, -1, -0, 0), (0.95617, 0, 0.2928, 0), (-0.2928, -0, 0.95617, 0), (26.3009, 0.4998, -7.5826, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_72" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0, -1, -0, 0), (0.95617, 0, 0.2928, 0), (-0.2928, -0, 0.95617, 0), (26.3009, 0.4998, -7.5826, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_73" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0.73435, -0.66492, 0.13642, 0), (0.47165, -0.64439, -0.60192, 0), (0.48814, -0.37767, 0.78682, 0), (0.0747, 1.9175, 0.3611, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_73" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0.73435, -0.66492, 0.13642, 0), (0.47165, -0.64439, -0.60192, 0), (0.48814, -0.37767, 0.78682, 0), (0.0747, 1.9175, 0.3611, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_74" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/red>
+        matrix4d xformOp:transform = ( (-0.91439, 0.00031, -0.40483, 0), (0.00021, 1, 0.0003, 0), (0.40483, 0.00019, -0.91439, 0), (5.765, 2.3991, 0.8389, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_74" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (-0.91439, 0.00031, -0.40483, 0), (0.00021, 1, 0.0003, 0), (0.40483, 0.00019, -0.91439, 0), (5.765, 2.3991, 0.8389, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_75" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-1, -0.00029, -0, 0), (-0.00029, 1, 0.00013, 0), (0, 0.00013, -1, 0), (3.8276, 2.399, 4.7002, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_75" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-1, -0.00029, -0, 0), (-0.00029, 1, 0.00013, 0), (0, 0.00013, -1, 0), (3.8276, 2.399, 4.7002, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_76" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0, 1, 0, 0), (0.91808, 0, -0.39639, 0), (-0.39639, 0, -0.91808, 0), (18.2442, 0.4998, 6.8284, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_76" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0, 1, 0, 0), (0.91808, 0, -0.39639, 0), (-0.39639, 0, -0.91808, 0), (18.2442, 0.4998, 6.8284, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_77" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/green>
+        matrix4d xformOp:transform = ( (-0.01464, 0.00007, 0.99989, 0), (-0.0001, 1, -0.00007, 0), (-0.99989, -0.00011, -0.01464, 0), (1.2188, 2.3993, -4.6343, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_77" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (-0.01464, 0.00007, 0.99989, 0), (-0.0001, 1, -0.00007, 0), (-0.99989, -0.00011, -0.01464, 0), (1.2188, 2.3993, -4.6343, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_78" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0, 1, 0, 0), (1, 0, 0.00119, 0), (0.00119, 0, -1, 0), (-11.1218, 0.4998, 9.9324, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_78" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0, 1, 0, 0), (1, 0, 0.00119, 0), (0.00119, 0, -1, 0), (-11.1218, 0.4998, 9.9324, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_79" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0.69608, 0, -0.71797, 0), (0.71797, -0, -0.69608, 0), (-0, -1, -0, 0), (-11.2528, 0.4998, 1.3928, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_79" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0.69608, 0, -0.71797, 0), (0.71797, -0, -0.69608, 0), (-0, -1, -0, 0), (-11.2528, 0.4998, 1.3928, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_80" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0, 1, 0, 0), (-0.42678, -0, 0.90435, 0), (0.90435, 0, 0.42678, 0), (-9.417, 0.4998, -2.5547, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_80" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0, 1, 0, 0), (-0.42678, -0, 0.90435, 0), (0.90435, 0, 0.42678, 0), (-9.417, 0.4998, -2.5547, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_81" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/green>
+        matrix4d xformOp:transform = ( (0, -1, -0, 0), (0.87124, -0, 0.49087, 0), (-0.49087, -0, 0.87124, 0), (-5.4668, 0.4998, -14.9278, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_81" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (0, -1, -0, 0), (0.87124, -0, 0.49087, 0), (-0.49087, -0, 0.87124, 0), (-5.4668, 0.4998, -14.9278, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_82" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0.00077, -0.35225, 0.93591, 0), (0.5749, -0.76593, -0.28781, 0), (0.81822, 0.53783, 0.20309, 0), (-1.3368, 2.572, 2.8006, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_82" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0.00077, -0.35225, 0.93591, 0), (0.5749, -0.76593, -0.28781, 0), (0.81822, 0.53783, 0.20309, 0), (-1.3368, 2.572, 2.8006, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_83" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/red>
+        matrix4d xformOp:transform = ( (0.59233, -0, -0.8057, 0), (0.8057, 0, 0.59233, 0), (0, -1, 0, 0), (12.4621, 0.4998, 11.5507, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_83" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (0.59233, -0, -0.8057, 0), (0.8057, 0, 0.59233, 0), (0, -1, 0, 0), (12.4621, 0.4998, 11.5507, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_84" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0.6695, -0.67641, 0.30699, 0), (-0.72649, -0.68242, 0.08076, 0), (0.15486, -0.27709, -0.94828, 0), (1.2704, 2.9069, -0.4417, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_84" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0.6695, -0.67641, 0.30699, 0), (-0.72649, -0.68242, 0.08076, 0), (0.15486, -0.27709, -0.94828, 0), (1.2704, 2.9069, -0.4417, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_85" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/green>
+        matrix4d xformOp:transform = ( (0.32785, 0, 0.94473, 0), (-0.94473, -0, 0.32785, 0), (0, -1, 0, 0), (7.841, 0.4998, -8.3759, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_85" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (0.32785, 0, 0.94473, 0), (-0.94473, -0, 0.32785, 0), (0, -1, 0, 0), (7.841, 0.4998, -8.3759, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_86" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0, -1, 0, 0), (0.66488, -0, -0.74695, 0), (0.74695, -0, 0.66488, 0), (-0.2828, 0.4998, 8.7623, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_86" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0, -1, 0, 0), (0.66488, -0, -0.74695, 0), (0.74695, -0, 0.66488, 0), (-0.2828, 0.4998, 8.7623, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_87" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0, -1, -0, 0), (-0.65826, 0, -0.75279, 0), (0.75279, -0, -0.65826, 0), (-7.9117, 0.4998, -11.1722, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_87" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0, -1, -0, 0), (-0.65826, 0, -0.75279, 0), (0.75279, -0, -0.65826, 0), (-7.9117, 0.4998, -11.1722, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_88" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0.8477, 0.43319, -0.30618, 0), (0.0448, -0.51666, -0.85502, 0), (-0.52858, -0.73852, 0.41857, 0), (3.2306, 2.9486, 2.4043, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_88" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0.8477, 0.43319, -0.30618, 0), (0.0448, -0.51666, -0.85502, 0), (-0.52858, -0.73852, 0.41857, 0), (3.2306, 2.9486, 2.4043, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_89" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/red>
+        matrix4d xformOp:transform = ( (0.4479, 0, 0.89408, 0), (0.89408, 0, -0.4479, 0), (-0, 1, -0, 0), (-0.9682, 0.4998, -13.6313, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_89" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (0.4479, 0, 0.89408, 0), (0.89408, 0, -0.4479, 0), (-0, 1, -0, 0), (-0.9682, 0.4998, -13.6313, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_90" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/red>
+        matrix4d xformOp:transform = ( (-0.54767, 0.83523, 0.04943, 0), (0.74929, 0.51589, -0.41525, 0), (-0.37233, -0.19038, -0.90837, 0), (-3.1937, 2.6578, -1.3083, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_90" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (-0.54767, 0.83523, 0.04943, 0), (0.74929, 0.51589, -0.41525, 0), (-0.37233, -0.19038, -0.90837, 0), (-3.1937, 2.6578, -1.3083, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_91" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0.67718, 0.00013, 0.73582, 0), (-0.53822, -0.6818, 0.49545, 0), (0.50175, -0.73154, -0.46163, 0), (2.1608, 2.2065, 3.6114, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_91" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0.67718, 0.00013, 0.73582, 0), (-0.53822, -0.6818, 0.49545, 0), (0.50175, -0.73154, -0.46163, 0), (2.1608, 2.2065, 3.6114, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_92" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/red>
+        matrix4d xformOp:transform = ( (0.21457, -0, -0.97671, 0), (0.97671, -0, 0.21457, 0), (-0, -1, 0, 0), (-5.5223, 0.4998, -17.07, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_92" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (0.21457, -0, -0.97671, 0), (0.97671, -0, 0.21457, 0), (-0, -1, 0, 0), (-5.5223, 0.4998, -17.07, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_93" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0.81699, 0.50289, -0.28218, 0), (-0.46959, -0.86422, -0.18058, 0), (-0.33468, -0.01502, 0.94221, 0), (1.5465, 3.0743, 1.5516, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_93" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0.81699, 0.50289, -0.28218, 0), (-0.46959, -0.86422, -0.18058, 0), (-0.33468, -0.01502, 0.94221, 0), (1.5465, 3.0743, 1.5516, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_94" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0.69706, -0, -0.71701, 0), (-0.71701, -0, -0.69706, 0), (-0, 1, -0, 0), (9.1037, 0.4998, 12.0587, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_94" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0.69706, -0, -0.71701, 0), (-0.71701, -0, -0.69706, 0), (-0, 1, -0, 0), (9.1037, 0.4998, 12.0587, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_95" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0.81817, 0.53791, 0.2031, 0), (-0.51196, 0.84232, -0.1685, 0), (-0.26171, 0.03388, 0.96455, 0), (0.2574, 3.0966, 2.8652, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_95" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0.81817, 0.53791, 0.2031, 0), (-0.51196, 0.84232, -0.1685, 0), (-0.26171, 0.03388, 0.96455, 0), (0.2574, 3.0966, 2.8652, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_96" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0.67542, 0, -0.73743, 0), (0.73743, -0, -0.67542, 0), (-0, -1, -0, 0), (-12.4828, 0.4998, -8.8528, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_96" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0.67542, 0, -0.73743, 0), (0.73743, -0, -0.67542, 0), (-0, -1, -0, 0), (-12.4828, 0.4998, -8.8528, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_97" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0.01727, -0.5776, 0.81614, 0), (-0.99978, 0.00008, -0.0211, 0), (0.01212, -0.81632, -0.57747, 0), (-6.1812, 2.7127, 2.3006, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_97" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0.01727, -0.5776, 0.81614, 0), (-0.99978, 0.00008, -0.0211, 0), (0.01212, -0.81632, -0.57747, 0), (-6.1812, 2.7127, 2.3006, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_98" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0.77954, 0.4366, -0.44911, 0), (0.56279, -0.80297, 0.19626, 0), (-0.27493, -0.40575, -0.87166, 0), (-0.0892, 3.5233, -2.6985, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_98" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0.77954, 0.4366, -0.44911, 0), (0.56279, -0.80297, 0.19626, 0), (-0.27493, -0.40575, -0.87166, 0), (-0.0892, 3.5233, -2.6985, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_99" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0.07473, 0.28152, -0.95664, 0), (0.81383, 0.57161, 0.10463, 0), (0.57628, -0.77072, -0.27182, 0), (-2.7837, 3.4324, 3.2232, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_99" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0.07473, 0.28152, -0.95664, 0), (0.81383, 0.57161, 0.10463, 0), (0.57628, -0.77072, -0.27182, 0), (-2.7837, 3.4324, 3.2232, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_100" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0.95996, -0, 0.28014, 0), (-0.28014, -0, 0.95996, 0), (-0, -1, -0, 0), (10.3383, 0.4998, -8.593, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_100" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0.95996, -0, 0.28014, 0), (-0.28014, -0, 0.95996, 0), (-0, -1, -0, 0), (10.3383, 0.4998, -8.593, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_101" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/red>
+        matrix4d xformOp:transform = ( (0, 1, 0, 0), (-0.94251, 0, -0.33417, 0), (-0.33417, -0, 0.94251, 0), (-54.4943, 0.4998, 8.3405, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_101" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (0, 1, 0, 0), (-0.94251, 0, -0.33417, 0), (-0.33417, -0, 0.94251, 0), (-54.4943, 0.4998, 8.3405, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_102" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0, -1, -0, 0), (-0.99585, -0, -0.09099, 0), (0.09099, 0, -0.99585, 0), (10.7371, 0.4998, 1.9049, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_102" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0, -1, -0, 0), (-0.99585, -0, -0.09099, 0), (0.09099, 0, -0.99585, 0), (10.7371, 0.4998, 1.9049, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_103" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0.34233, 0, 0.93958, 0), (-0, 1, -0, 0), (-0.93958, -0, -0.34233, 0), (-21.5637, 0.4998, 0.4339, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_103" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0.34233, 0, 0.93958, 0), (-0, 1, -0, 0), (-0.93958, -0, -0.34233, 0), (-21.5637, 0.4998, 0.4339, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_104" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0.45443, 0.73156, 0.50825, 0), (0.89062, 0.36206, 0.27517, 0), (0.01728, 0.5777, -0.81607, 0), (-6.083, 3.3526, 0.7953, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_104" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0.45443, 0.73156, 0.50825, 0), (0.89062, 0.36206, 0.27517, 0), (0.01728, 0.5777, -0.81607, 0), (-6.083, 3.3526, 0.7953, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_105" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/green>
+        matrix4d xformOp:transform = ( (-0.82525, -0.00008, 0.56477, 0), (-0.00061, 1, -0.00074, 0), (-0.56477, -0.00096, -0.82525, 0), (3.6505, 3.9982, -1.571, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_105" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (-0.82525, -0.00008, 0.56477, 0), (-0.00061, 1, -0.00074, 0), (-0.56477, -0.00096, -0.82525, 0), (3.6505, 3.9982, -1.571, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_106" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0.76755, 0.44147, 0.46472, 0), (0.4025, -0.2323, 0.88546, 0), (0.49886, 0.86668, 0.00061, 0), (-6.6099, 3.2938, -2.2433, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_106" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0.76755, 0.44147, 0.46472, 0), (0.4025, -0.2323, 0.88546, 0), (0.49886, 0.86668, 0.00061, 0), (-6.6099, 3.2938, -2.2433, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_107" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/green>
+        matrix4d xformOp:transform = ( (0.01213, -0.81617, -0.57768, 0), (0.00405, -0.57768, 0.81626, 0), (-0.99992, -0.01224, -0.0037, 0), (-6.1379, 3.901, 3.3918, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_107" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/white>
+        matrix4d xformOp:transform = ( (0.01213, -0.81617, -0.57768, 0), (0.00405, -0.57768, 0.81626, 0), (-0.99992, -0.01224, -0.0037, 0), (-6.1379, 3.901, 3.3918, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_108" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (-0.11161, -0.48559, 0.86703, 0), (0.51629, -0.77383, -0.36693, 0), (0.84911, 0.40669, 0.33707, 0), (-4.1668, 3.6697, 1.4338, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_108" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (-0.11161, -0.48559, 0.86703, 0), (0.51629, -0.77383, -0.36693, 0), (0.84911, 0.40669, 0.33707, 0), (-4.1668, 3.6697, 1.4338, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "die_109" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "die"
+        rel material:binding = </looks/ivory>
+        matrix4d xformOp:transform = ( (0.36012, 0.4676, -0.80726, 0), (0.61021, -0.7726, -0.17531, 0), (-0.70567, -0.42946, -0.56356, 0), (-1.6429, 3.1255, -0.2394, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def ArnoldProceduralCustom "pips_109" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float arnold:cell = 0.02
+        uniform string arnold:node_entry = "die_part"
+        string arnold:part = "pips"
+        rel material:binding = </looks/ink>
+        matrix4d xformOp:transform = ( (0.36012, 0.4676, -0.80726, 0), (0.61021, -0.7726, -0.17531, 0), (-0.70567, -0.42946, -0.56356, 0), (-1.6429, 3.1255, -0.2394, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+}
+
+def "tray"
+{
+    def Mesh "floor" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+        int[] faceVertexIndices = [0, 1, 3, 2, 4, 6, 7, 5, 0, 4, 5, 1, 2, 3, 7, 6, 0, 2, 6, 4, 1, 5, 7, 3]
+        rel material:binding = </looks/felt>
+        point3f[] points = [(-7.6, -0.3, -6.1), (-7.6, -0.3, 6.1), (-7.6, 0, -6.1), (-7.6, 0, 6.1), (7.6, -0.3, -6.1), (7.6, -0.3, 6.1), (7.6, 0, -6.1), (7.6, 0, 6.1)]
+        uniform token subdivisionScheme = "none"
+    }
+
+    def Mesh "left" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+        int[] faceVertexIndices = [0, 1, 3, 2, 4, 6, 7, 5, 0, 4, 5, 1, 2, 3, 7, 6, 0, 2, 6, 4, 1, 5, 7, 3]
+        rel material:binding = </looks/leather>
+        point3f[] points = [(-7.8, -0.3, -6.3), (-7.8, -0.3, 6.3), (-7.8, 2.6, -6.3), (-7.8, 2.6, 6.3), (-7, -0.3, -6.3), (-7, -0.3, 6.3), (-7, 2.6, -6.3), (-7, 2.6, 6.3)]
+        uniform token subdivisionScheme = "none"
+    }
+
+    def Mesh "right" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+        int[] faceVertexIndices = [0, 1, 3, 2, 4, 6, 7, 5, 0, 4, 5, 1, 2, 3, 7, 6, 0, 2, 6, 4, 1, 5, 7, 3]
+        rel material:binding = </looks/leather>
+        point3f[] points = [(7, -0.3, -6.3), (7, -0.3, 6.3), (7, 2.6, -6.3), (7, 2.6, 6.3), (7.8, -0.3, -6.3), (7.8, -0.3, 6.3), (7.8, 2.6, -6.3), (7.8, 2.6, 6.3)]
+        uniform token subdivisionScheme = "none"
+    }
+
+    def Mesh "back" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+        int[] faceVertexIndices = [0, 1, 3, 2, 4, 6, 7, 5, 0, 4, 5, 1, 2, 3, 7, 6, 0, 2, 6, 4, 1, 5, 7, 3]
+        rel material:binding = </looks/leather>
+        point3f[] points = [(-7, -0.3, -6.3), (-7, -0.3, -5.5), (-7, 2.6, -6.3), (-7, 2.6, -5.5), (7, -0.3, -6.3), (7, -0.3, -5.5), (7, 2.6, -6.3), (7, 2.6, -5.5)]
+        uniform token subdivisionScheme = "none"
+    }
+
+    def Mesh "front" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+        int[] faceVertexIndices = [0, 1, 3, 2, 4, 6, 7, 5, 0, 4, 5, 1, 2, 3, 7, 6, 0, 2, 6, 4, 1, 5, 7, 3]
+        rel material:binding = </looks/leather>
+        point3f[] points = [(-7, -0.3, 5.5), (-7, -0.3, 6.3), (-7, 2.6, 5.5), (-7, 2.6, 6.3), (7, -0.3, 5.5), (7, -0.3, 6.3), (7, 2.6, 5.5), (7, 2.6, 6.3)]
+        uniform token subdivisionScheme = "none"
+    }
+}
+
+def Mesh "table" (
+    prepend apiSchemas = ["MaterialBindingAPI"]
+)
+{
+    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+    int[] faceVertexIndices = [0, 1, 3, 2, 4, 6, 7, 5, 0, 4, 5, 1, 2, 3, 7, 6, 0, 2, 6, 4, 1, 5, 7, 3]
+    rel material:binding = </looks/paper>
+    point3f[] points = [(-300, -1.3, -300), (-300, -1.3, 300), (-300, -0.3, -300), (-300, -0.3, 300), (300, -1.3, -300), (300, -1.3, 300), (300, -0.3, -300), (300, -0.3, 300)]
+    uniform token subdivisionScheme = "none"
+}
+
+def "lamps"
+{
+    def RectLight "window"
+    {
+        color3f inputs:color = (1, 0.8692837, 0.80238795)
+        float inputs:height = 46
+        float inputs:intensity = 10
+        float inputs:width = 30
+        string primvars:arnold:aov = "window"
+        matrix4d xformOp:transform = ( (0.6561787149247866, -0, 0.7546055221635047, 0), (0.3241742110964447, 0.9030220153181322, -0.28189061834473444, 0), (-0.6814253993942795, 0.4295942735311762, 0.592543825560243, 0), (-46, 31, 40, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def RectLight "sun"
+    {
+        color3f inputs:color = (1, 0.81519467, 0.6783804)
+        float inputs:height = 7
+        float inputs:intensity = 330
+        float inputs:width = 7
+        string primvars:arnold:aov = "sun"
+        matrix4d xformOp:transform = ( (0.5350520811843448, -0, 0.8448190755542285, 0), (0.46623270045606485, 0.8339282769859544, -0.2952807102888411, 0), (-0.7045185160418047, 0.5518728375660803, 0.44619506015980964, 0), (-60, 49, 38, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def RectLight "strip"
+    {
+        color3f inputs:color = (0.9867366, 0.9380653, 1)
+        float inputs:height = 44
+        float inputs:intensity = 30
+        float inputs:width = 8
+        string primvars:arnold:aov = "strip"
+        matrix4d xformOp:transform = ( (-0.4472135954999579, 0, -0.8944271909999159, 0), (-0.3511602579149618, 0.9197054373963285, 0.1755801289574809, 0), (0.822609550917747, 0.39260910384710657, -0.4113047754588735, 0), (44, 23, -22, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+}
+
+def Camera "camera"
+{
+    float2 clippingRange = (0.1, 100000)
+    float focalLength = 82.76256
+    float focusDistance = 66.463524
+    float fStop = 8
+    float horizontalAperture = 30
+    float verticalAperture = 24
+    matrix4d xformOp:transform = ( (0.9463782008650679, 0, -0.3230608316206055, 0), (-0.19734538597740153, 0.7917375653243464, -0.5781058953926234, 0), (0.25577939627895685, 0.6108613817015087, 0.7492831726289442, 0), (17, 42, 50, 1) )
+    uniform token[] xformOpOrder = ["xformOp:transform"]
+}
+
+def "Render"
+{
+    def RenderSettings "settings"
+    {
+        float arnold:global:AA_adaptive_threshold = 0.03
+        int arnold:global:AA_samples = 3
+        int arnold:global:AA_samples_max = 12
+        bool arnold:global:abort_on_error = 1
+        bool arnold:global:enable_adaptive_sampling = 1
+        int arnold:global:GI_diffuse_depth = 3
+        int arnold:global:GI_diffuse_samples = 1
+        int arnold:global:GI_specular_depth = 4
+        int arnold:global:GI_specular_samples = 1
+        int arnold:global:GI_sss_samples = 1
+        int arnold:global:GI_transmission_samples = 1
+        custom string arnold:global:imager = "/Render/imagers"
+        rel camera = </camera>
+        rel products = </Render/product>
+        uniform int2 resolution = (1500, 1200)
+    }
+
+    def RenderProduct "product"
+    {
+        rel orderedVars = [
+            </Render/vars/RGBA>,
+            </Render/vars/RGBA_window>,
+            </Render/vars/RGBA_sun>,
+            </Render/vars/RGBA_strip>,
+            </Render/vars/N>,
+            </Render/vars/albedo>,
+        ]
+        token productName = "settled.exr"
+        uniform token productType = "arnold"
+    }
+
+    def "vars"
+    {
+        def RenderVar "RGBA"
+        {
+            string arnold:filter = "gaussian_filter"
+            float arnold:width = 2
+            uniform token dataType = "color4h"
+            string driver:parameters:aov:name = "RGBA"
+            uniform string sourceName = "RGBA"
+            uniform token sourceType = "raw"
+        }
+
+        def RenderVar "RGBA_window"
+        {
+            string arnold:filter = "gaussian_filter"
+            float arnold:width = 2
+            uniform token dataType = "color4h"
+            string driver:parameters:aov:name = "RGBA_window"
+            uniform string sourceName = "RGBA_window"
+            uniform token sourceType = "raw"
+        }
+
+        def RenderVar "RGBA_sun"
+        {
+            string arnold:filter = "gaussian_filter"
+            float arnold:width = 2
+            uniform token dataType = "color4h"
+            string driver:parameters:aov:name = "RGBA_sun"
+            uniform string sourceName = "RGBA_sun"
+            uniform token sourceType = "raw"
+        }
+
+        def RenderVar "RGBA_strip"
+        {
+            string arnold:filter = "gaussian_filter"
+            float arnold:width = 2
+            uniform token dataType = "color4h"
+            string driver:parameters:aov:name = "RGBA_strip"
+            uniform string sourceName = "RGBA_strip"
+            uniform token sourceType = "raw"
+        }
+
+        def RenderVar "N"
+        {
+            string arnold:filter = "gaussian_filter"
+            float arnold:width = 2
+            uniform token dataType = "normal3h"
+            string driver:parameters:aov:name = "N"
+            uniform string sourceName = "N"
+            uniform token sourceType = "raw"
+        }
+
+        def RenderVar "albedo"
+        {
+            string arnold:filter = "gaussian_filter"
+            float arnold:width = 2
+            uniform token dataType = "color3h"
+            string driver:parameters:aov:name = "albedo"
+            uniform string sourceName = "albedo"
+            uniform token sourceType = "raw"
+        }
+    }
+
+    def ArnoldNodeGraph "imagers"
+    {
+        custom token outputs:input
+        prepend token outputs:input.connect = </Render/imagers/denoiser.outputs:out>
+
+        def Shader "denoiser"
+        {
+            uniform token info:id = "arnold:imager_denoiser_oidn"
+            string inputs:output_suffix = "_dn"
+            token outputs:out
+        }
+    }
+}
+

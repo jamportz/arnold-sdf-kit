@@ -1,0 +1,8 @@
+{
+  "name": "arnold-sdf-kit",
+  "description": "Model with signed distance functions and render in Arnold: tested recipes, a small C++ and USD toolkit, and the faults to avoid",
+  "version": "0.1.0",
+  "author": { "name": "jamportz" },
+  "repository": "https://github.com/jamportz/arnold-sdf-kit",
+  "license": "MIT"
+}

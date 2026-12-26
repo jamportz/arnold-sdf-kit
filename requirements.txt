@@ -1,0 +1,7 @@
+usd-core
+numpy
+opencv-python-headless
+OpenEXR
+opencolorio
+pillow
+mujoco

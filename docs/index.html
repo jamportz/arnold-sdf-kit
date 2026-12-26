@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arnold SDF kit</title>
+<meta name="description" content="Model with signed distance functions and render in Arnold. Ten worked recipes, a small C++ and USD toolkit, and a skill for Claude.">
+<meta property="og:title" content="Arnold SDF kit">
+<meta property="og:description" content="Model with signed distance functions. Render in Arnold.">
+<meta property="og:image" content="https://jamportz.github.io/arnold-sdf-kit/img/crowd.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cg fill='none' stroke='%2316304f' stroke-width='1.6'%3E%3Ccircle cx='16' cy='16' r='14'/%3E%3Ccircle cx='16' cy='16' r='10'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='6' fill='%232c7a7b'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: Mono; src: url(fonts/mono.woff2) format('woff2'); font-weight: 100 800; font-display: swap; }
+:root { --ink: #16304f; --soft: #4b627c; --teal: #2c7a7b; --line: #a93226; --rule: #cfd8e2; --wash: #eef3f6; --gutter: clamp(20px, 5vw, 80px); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 1.0625rem/1.55 Archivo, system-ui, sans-serif; }
+h1, h2, h3, p, figure { margin: 0; }
+h1 { font-size: clamp(2.15rem, 4.5vw, 4.2rem); line-height: 1.02; font-weight: 640; font-stretch: 118%; letter-spacing: -.028em; }
+h2 { font-size: clamp(1.75rem, 3.4vw, 2.9rem); line-height: 1.06; font-weight: 620; font-stretch: 112%; letter-spacing: -.018em; max-width: 20ch; }
+h3 { font-size: 1.3125rem; line-height: 1.25; font-weight: 620; font-stretch: 106%; }
+p { max-width: 62ch; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a:hover { color: var(--teal); }
+:focus-visible { outline: 3px solid var(--line); outline-offset: 3px; }
+code, pre { font-family: Mono, ui-monospace, monospace; font-size: .9em; font-variant-ligatures: none; }
+img { display: block; width: 100%; height: auto; }
+
+.head { padding: clamp(36px, 6vw, 84px) var(--gutter) clamp(24px, 3vw, 44px); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px 5vw; align-items: end; }
+.head p { font-size: 1.1875rem; }
+.head nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 18px; font-weight: 600; }
+
+/* the live field */
+.field { position: relative; border-block: 1px solid var(--rule); }
+.field canvas { display: block; width: 100%; height: clamp(340px, 58vh, 640px); touch-action: pan-y; cursor: grab; }
+.field canvas.held { cursor: grabbing; }
+.desk { display: grid; grid-template-columns: auto minmax(180px, 300px) auto; gap: 14px 40px; align-items: center; justify-content: start; padding: 16px var(--gutter); }
+.ops { display: flex; flex-wrap: wrap; gap: 6px; border: 0; padding: 0; margin: 0; }
+.ops label { cursor: pointer; }
+.ops input { position: absolute; opacity: 0; pointer-events: none; }
+.ops span { display: block; font: 500 .875rem/1 Mono, monospace; padding: 11px 12px; border: 1px solid var(--rule); }
+.ops input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; }
+.ops input:focus-visible + span { outline: 3px solid var(--line); outline-offset: 2px; }
+.slide { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; font-size: .9375rem; }
+input[type=range] { width: 100%; accent-color: var(--teal); height: 28px; }
+.tick { display: flex; gap: 9px; align-items: center; font-size: .9375rem; cursor: pointer; min-height: 40px; }
+.tick input { width: 19px; height: 19px; accent-color: var(--teal); }
+.live { font: 400 .9375rem/1.6 Mono, ui-monospace, monospace; font-variant-ligatures: none; background: var(--ink); color: #fff; padding: 18px var(--gutter); overflow-x: auto; white-space: pre; }
+.live b { font-weight: 600; color: #9fe0d8; }
+.note { padding: 16px var(--gutter) 0; color: var(--soft); }
+
+section { padding: clamp(64px, 9vw, 132px) var(--gutter) 0; }
+.lead { display: grid; gap: 18px; margin-bottom: clamp(28px, 4vw, 56px); }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 5vw; margin-top: 28px; }
+.steps p { margin-top: 6px; }
+.wide { margin-inline: calc(-1 * var(--gutter)); }
+.plates { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(36px, 5vw, 72px) clamp(20px, 3vw, 48px); align-items: start; }
+.plates figure { grid-column: span 6; }
+.plates .a { grid-column: span 7; } .plates .b { grid-column: span 5; } .plates .full { grid-column: 1 / -1; }
+figcaption { padding-top: 14px; }
+figcaption p { margin-top: 4px; }
+.full figcaption { padding-inline: 0; }
+.wide figcaption { padding-inline: var(--gutter); }
+
+/* two renders of one scene, and a bar to pull between them */
+.pair { position: relative; overflow: hidden; --cut: 50%; }
+.pair img + img { position: absolute; inset: 0; height: 100%; object-fit: cover; clip-path: inset(0 0 0 var(--cut)); }
+.pair::after { content: ''; position: absolute; inset: 0 auto 0 var(--cut); width: 2px; margin-left: -1px; background: #fff; pointer-events: none; }
+.pair input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.pair:has(input:focus-visible) { outline: 3px solid var(--line); outline-offset: 3px; }
+.pair i { position: absolute; bottom: 12px; font-style: normal; font-weight: 600; font-size: .9375rem; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.7); pointer-events: none; }
+.pair i:nth-of-type(1) { left: 14px; } .pair i:nth-of-type(2) { right: 14px; }
+
+.use { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 6vw; }
+pre { margin: 14px 0; padding: 18px; background: var(--wash); overflow-x: auto; line-height: 1.6; }
+.copy { font: 600 .9375rem Archivo, sans-serif; color: var(--ink); background: none; border: 1px solid var(--ink); padding: 10px 16px; cursor: pointer; }
+.copy:hover { background: var(--ink); color: #fff; }
+footer { margin-top: clamp(64px, 9vw, 132px); padding: 32px var(--gutter) 48px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 10px 40px; color: var(--soft); font-size: .9375rem; }
+
+@media (max-width: 860px) {
+  .head, .use, .steps { grid-template-columns: minmax(0, 1fr); }
+  .desk { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .plates figure, .plates .a, .plates .b { grid-column: 1 / -1; }
+  .scroll { overflow-x: auto; } .scroll img { min-width: 640px; }
+  .field canvas { height: 54vh; min-height: 320px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head">
+    <h1>Model with distance.<br>Render in Arnold.</h1>
+    <div>
+      <p>A signed distance function takes a point and says how far it is from a surface. That is enough to describe a duck, a ball bearing or a glass of iced water in a few lines of C++. This kit turns those lines into geometry inside <a href="https://arnoldrenderer.com">Arnold</a>.</p>
+      <nav><a href="https://github.com/jamportz/arnold-sdf-kit">Code on GitHub</a><a href="#use">Use it with Claude</a></nav>
+    </div>
+  </div>
+
+  <div class="field">
+    <canvas id="c" role="img" aria-label="Lines of equal distance round a box and a ball. Drag either one."></canvas>
+    <div class="desk">
+      <fieldset class="ops" id="ops"><legend style="position:absolute;left:-9999px">How the two shapes combine</legend>
+        <label><input type="radio" name="op" value="union" checked><span>round_union</span></label>
+        <label><input type="radio" name="op" value="sub"><span>round_sub</span></label>
+        <label><input type="radio" name="op" value="smin"><span>smin</span></label>
+        <label><input type="radio" name="op" value="min"><span>min</span></label>
+      </fieldset>
+      <label class="slide">Radius <input type="range" id="r" min="0.05" max="1.6" step="0.01" value="0.7"></label>
+      <label class="tick"><input type="checkbox" id="mesh"> Show how it is meshed</label>
+    </div>
+    <div class="live" id="code" aria-live="off"></div>
+  </div>
+  <p class="note">Drag the box or the ball. Each line is a quarter of a centimetre further from the surface than the last.</p>
+</header>
+
+<main>
+<section>
+  <div class="lead">
+    <h2>One function in, clean quads out</h2>
+    <p>You write the shape. A procedural meshes it as Arnold loads the scene, so there are no model files, and the scene stays a short text file that a person or a language model can read and change.</p>
+  </div>
+  <div class="scroll"><img src="img/mesher.png" width="1500" height="592" alt="Boxes narrow down on an outline; each cell it crosses gets a point; the points are joined up"></div>
+  <div class="steps">
+    <div><h3>Search</h3><p>The space is halved again and again. Only boxes the surface may pass through are kept.</p></div>
+    <div><h3>Place</h3><p>Every cell the surface crosses gets one vertex, moved onto the surface. Its normal comes from the function, so shading stays smooth.</p></div>
+    <div><h3>Join</h3><p>Neighbours become quads. Each vertex also learns how sharply the surface bends there, which is what makes paint wear at the edges.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="lead">
+    <h2>Ten recipes, each a whole scene</h2>
+    <p>Every one was rendered in Arnold and is explained with links to the exact lines. Copy the nearest and change it.</p>
+  </div>
+  <figure class="wide">
+    <img src="img/crowd.jpg" width="1440" height="810" alt="Three thousand rubber ducks on a grey-blue floor. One white duck faces the camera">
+    <figcaption><h3><a href="https://github.com/jamportz/arnold-sdf-kit/tree/main/skills/arnold-sdf-kit/recipes/crowd">Crowd</a></h3><p>A duck is a few soft blends. Four are really made, and 3,000 are instances of them. One has noticed you.</p></figcaption>
+  </figure>
+  <div style="height: clamp(36px, 5vw, 72px)"></div>
+  <div class="plates">
+    <figure class="b">
+      <div class="pair"><img src="img/nested-glass.jpg" width="800" height="1000" loading="lazy" alt="Iced water in a tumbler: the ice is almost invisible and holds fine bubbles"><img src="img/nested-glass-wrong.jpg" alt="The same glass without priorities: the ice is dark and heavy, and the bubbles are gone"><i>With priorities</i><i>Without</i><input type="range" min="0" max="100" value="50" aria-label="Compare the glass with and without dielectric priorities"></div>
+      <figcaption><h3><a href="https://github.com/jamportz/arnold-sdf-kit/tree/main/skills/arnold-sdf-kit/recipes/nested-glass">Glass inside glass</a></h3><p>Glass, water, ice and air overlap, and a number says which is really there. Pull the bar to see what happens without it.</p></figcaption>
+    </figure>
+    <figure class="a">
+      <img src="img/taking-apart-labelled.jpg" width="1280" height="800" loading="lazy" alt="A ball bearing pulled apart along its axis, each part labelled">
+      <figcaption><h3><a href="https://github.com/jamportz/arnold-sdf-kit/tree/main/skills/arnold-sdf-kit/recipes/taking-apart">Taking apart</a></h3><p>Every part is one function, and they fit. The labels are placed from the scene, so they follow the camera.</p></figcaption>
+    </figure>
+    <figure class="a">
+      <div class="pair"><img src="img/worn-paint.jpg" width="1200" height="960" loading="lazy" alt="A green cast bracket with paint chipped from its edges"><img src="img/worn-paint-new.jpg" alt="The same bracket, freshly painted"><i>Years on</i><i>Day one</i><input type="range" min="0" max="100" value="50" aria-label="Compare the worn bracket with the new one"></div>
+      <figcaption><h3><a href="https://github.com/jamportz/arnold-sdf-kit/tree/main/skills/arnold-sdf-kit/recipes/worn-paint">Worn paint</a></h3><p>The distance function knows where the edges and hollows are. Paint goes from the first, dirt stays in the second.</p></figcaption>
+    </figure>
+    <figure class="b">
+      <img src="img/first-part.jpg" width="800" height="1000" loading="lazy" alt="A white pebble with a copper ring round a porthole">
+      <figcaption><h3><a href="https://github.com/jamportz/arnold-sdf-kit/tree/main/skills/arnold-sdf-kit/recipes/first-part">First part</a></h3><p>The whole method in 27 lines of C++ and 20 of Python. Start here.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="img/settled.jpg" width="1125" height="900" loading="lazy" alt="A leather tray heaped with dice, more spilled round it">
+      <figcaption><h3><a href="https://github.com/jamportz/arnold-sdf-kit/tree/main/skills/arnold-sdf-kit/recipes/settled">Settled</a></h3><p>A die is a box cut by a ball, with 21 bowls. A physics simulation dropped 110 of them.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="img/cables.jpg" width="1260" height="900" loading="lazy" alt="Two boxes joined by three hoses, one braided">
+      <figcaption><h3><a href="https://github.com/jamportz/arnold-sdf-kit/tree/main/skills/arnold-sdf-kit/recipes/cables">Cables</a></h3><p>Hoses run between named ports. If a port is missing the hose isn't made, so none ends in mid-air.</p></figcaption>
+    </figure>
+    <figure class="a">
+      <img src="img/shaping.jpg" width="1200" height="853" loading="lazy" alt="Six clay tiles, each worked by one operation">
+      <figcaption><h3><a href="https://github.com/jamportz/arnold-sdf-kit/tree/main/skills/arnold-sdf-kit/recipes/shaping">Shaping</a></h3><p>Weld, cut, blend, pocket, seam, repeat. One operation to a tile.</p></figcaption>
+    </figure>
+    <figure class="b">
+      <img src="img/knitting.jpg" width="960" height="1200" loading="lazy" alt="Stocking stitch in red, oat and blue wool">
+      <figcaption><h3><a href="https://github.com/jamportz/arnold-sdf-kit/tree/main/skills/arnold-sdf-kit/recipes/knitting">Knitting</a></h3><p>Soft things are curves instead. Every stitch is a loop through the one below, spun from single fibres.</p></figcaption>
+    </figure>
+    <figure class="full">
+      <img src="img/light-mixer.jpg" width="1920" height="420" loading="lazy" alt="One render of the pebble, relit four ways">
+      <figcaption><h3><a href="https://github.com/jamportz/arnold-sdf-kit/tree/main/skills/arnold-sdf-kit/recipes/light-mixer">Light mixer</a></h3><p>One render, relit four ways afterwards. Each lamp has a layer of its own, and light adds up.</p></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="lead">
+    <h2>What it grew out of</h2>
+    <p><a href="https://github.com/jamportz/h5-arnold">H5</a> is an invented household robot from 2046, made the same way: about 1,500 lines of C++, with every hard part a distance function. His code is public too.</p>
+  </div>
+  <div class="plates">
+    <figure class="b"><img src="img/h5-portrait.jpg" loading="lazy" alt="H5, a white household robot with large hooded eyes"></figure>
+    <figure class="a"><img src="img/h5-apart.jpg" loading="lazy" alt="H5 taken apart, his shells and insides hanging in order"></figure>
+    <figure class="a"><img src="img/h5-eye.jpg" loading="lazy" alt="One of H5's eyes, taken apart along its axis"></figure>
+    <figure class="b"><img src="img/h5-drink.jpg" loading="lazy" alt="H5 offers a glass of iced water"></figure>
+  </div>
+</section>
+
+<section id="use">
+  <div class="lead"><h2>Use it</h2></div>
+  <div class="use">
+    <div>
+      <h3>With Claude</h3>
+      <p>It installs as a skill. Claude picks the nearest recipe, writes the shapes and scenes, renders, looks at the result and tries again.</p>
+      <pre id="cmd">claude plugin marketplace add jamportz/arnold-sdf-kit
+claude plugin install arnold-sdf-kit@arnold-sdf-kit</pre>
+      <button class="copy" data-from="cmd">Copy the commands</button>
+      <p style="margin-top: 22px">Then ask for something:</p>
+      <pre style="white-space: pre-wrap">Make a brass desk lamp with a cloth cable, in Arnold. Start with one material and show me the shape.</pre>
+    </div>
+    <div>
+      <h3>By hand</h3>
+      <p>You need Arnold, a C++17 compiler and Python 3. Arnold isn't included, and adds a watermark without a licence.</p>
+      <pre id="hand">export ARNOLD_ROOT=/path/to/arnold
+cd skills/arnold-sdf-kit/recipes/first-part
+python3 make.py draft
+bash ../../lib/build.sh first-part
+bash ../../lib/render.sh first-part</pre>
+      <button class="copy" data-from="hand">Copy the commands</button>
+      <p style="margin-top: 22px">Rendered with Arnold 7.5.4.3 on Linux. Other versions, Windows and GPU rendering haven't been tried.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>Directed by <a href="https://github.com/jamportz">jamportz</a>. Code and words by Claude.</span>
+  <span><a href="https://github.com/jamportz/arnold-sdf-kit/blob/main/LICENSE">MIT licence</a></span>
+  <span>Arnold is Autodesk's. This isn't an Autodesk project.</span>
+</footer>
+
+<script>
+// The field at the top. These are sdf.h's own formulas, in two dimensions and in centimetres.
+const len = Math.hypot, S = { op: 'union', r: 0.7, mesh: false, box: { x: -1.15, y: -0.35 }, ball: { x: 1.25, y: 0.55 } };
+const HX = 2.1, HY = 1.15, R = 1.3;
+const box = (x, y) => { const a = Math.abs(x) - HX + 0.2, b = Math.abs(y) - HY + 0.2; return len(Math.max(a, 0), Math.max(b, 0)) + Math.min(Math.max(a, b), 0) - 0.2; };
+const roundUnion = (a, b, r) => Math.max(r, Math.min(a, b)) - len(Math.max(r - a, 0), Math.max(r - b, 0));
+const roundInter = (a, b, r) => Math.min(-r, Math.max(a, b)) + len(Math.max(r + a, 0), Math.max(r + b, 0));
+const smin = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * h * k / 6; };
+const OPS = { union: roundUnion, sub: (a, b, r) => roundInter(a, -b, r), smin: (a, b, r) => smin(a, b, 2 * r), min: Math.min };
+const f = (x, y) => OPS[S.op](box(x - S.box.x, y - S.box.y), len(x - S.ball.x, y - S.ball.y) - R, S.r);
+
+const c = document.getElementById('c'), g = c.getContext('2d'), buffer = document.createElement('canvas'), bg = buffer.getContext('2d');
+let W, H, dpr, scale, queued = false;
+const X = px => (px - W / 2) / scale, Y = py => (H / 2 - py) / scale, PX = x => W / 2 + x * scale, PY = y => H / 2 - y * scale;
+
+function draw() {
+  queued = false; const w = c.clientWidth, h = c.clientHeight; if (!w) return;
+  dpr = Math.min(devicePixelRatio || 1, 2); if (W !== w || H !== h) { W = w; H = h; c.width = w * dpr; c.height = h * dpr; }
+  scale = Math.min(H / 5.4, W / 8.2);
+  const step = W * H * dpr * dpr > 1.6e6 ? 1 : dpr, bw = Math.round(W * step), bh = Math.round(H * step), px = 1 / (scale * step);
+  buffer.width = bw; buffer.height = bh; const im = bg.createImageData(bw, bh), D = im.data;
+  for (let j = 0, k = 0; j < bh; j++) { const y = Y((j + 0.5) / step); for (let i = 0; i < bw; i++, k += 4) {
+    const d = f(X((i + 0.5) / step), y), a = Math.abs(d), t = a / 0.25, near = Math.abs(t - Math.round(t)) * 0.25 / px;      // how many pixels to the nearest line
+    const line = Math.max(0, Math.min(1, 1.15 - near)) * (d < 0 ? 0.42 : 0.85 * Math.exp(-a * 0.33)), fill = Math.max(0, Math.min(1, 0.5 - d / px));
+    let r = 255 + (44 - 255) * fill, q = 255 + (122 - 255) * fill, b = 255 + (123 - 255) * fill;
+    const lr = d < 0 ? 255 : 118, lq = d < 0 ? 255 : 142, lb = d < 0 ? 255 : 168; r += (lr - r) * line; q += (lq - q) * line; b += (lb - b) * line;
+    const edge = Math.max(0, Math.min(1, 1.9 - a / px / step * 1)); r += (22 - r) * edge; q += (48 - q) * edge; b += (79 - b) * edge;
+    D[k] = r; D[k + 1] = q; D[k + 2] = b; D[k + 3] = 255; } }
+  bg.putImageData(im, 0, 0); g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = true; g.drawImage(buffer, 0, 0, c.width, c.height); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (S.mesh) mesh(); else for (const p of [S.box, S.ball]) { g.beginPath(); g.arc(PX(p.x), PY(p.y), 7, 0, 7); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#a93226'; g.stroke(); }
+}
+
+function mesh() {      // the kit's three steps, in the plane
+  const top = 12.8; let live = [[-6.4, -6.4, top]]; g.lineWidth = 1; g.strokeStyle = 'rgba(22,48,79,.42)';
+  const far = S.op === 'smin' ? 1.05 : 1;
+  while (live[0] && live[0][2] > 0.41) { const next = []; for (const [x, y, s] of live) for (let k = 0; k < 4; k++) { const h = s / 2, a = x + (k & 1) * h, b = y + (k >> 1) * h; if (Math.abs(f(a + h / 2, b + h / 2)) <= 0.7072 * h * far) next.push([a, b, h]); else g.strokeRect(PX(a), PY(b + h), h * scale, h * scale); } live = next; }
+  const h = 0.2, cells = new Map();
+  for (const [x, y, s] of live) for (let i = 0; i < Math.round(s / h); i++) for (let j = 0; j < Math.round(s / h); j++) {
+    const a = x + i * h, b = y + j * h, at = [[a, b], [a + h, b], [a + h, b + h], [a, b + h]], v = at.map(p => f(p[0], p[1])); let sx = 0, sy = 0, n = 0;
+    g.strokeRect(PX(a), PY(b + h), h * scale, h * scale);
+    for (let e = 0; e < 4; e++) { const p = at[e], q = at[(e + 1) % 4], u = v[e], o = v[(e + 1) % 4]; if ((u < 0) !== (o < 0)) { sx += p[0] + (q[0] - p[0]) * u / (u - o); sy += p[1] + (q[1] - p[1]) * u / (u - o); n++; } }
+    if (!n) continue; let p = [sx / n, sy / n];
+    for (let k = 0; k < 4; k++) { const e = 0.01, gx = (f(p[0] + e, p[1]) - f(p[0] - e, p[1])) / (2 * e), gy = (f(p[0], p[1] + e) - f(p[0], p[1] - e)) / (2 * e), q = gx * gx + gy * gy; if (q < 1e-6) break; const d = f(p[0], p[1]) / q; p = [p[0] - gx * d, p[1] - gy * d]; }
+    cells.set(Math.round(a / h) + ',' + Math.round(b / h), { p, v });
+  }
+  g.lineWidth = 3; g.strokeStyle = '#fff'; g.beginPath();
+  for (const [k, { p, v }] of cells) { const [i, j] = k.split(',').map(Number); for (const [q, m, n] of [[(i + 1) + ',' + j, 1, 2], [i + ',' + (j + 1), 2, 3]]) { const o = cells.get(q); if (o && (v[m] < 0) !== (v[n] < 0)) { g.moveTo(PX(p[0]), PY(p[1])); g.lineTo(PX(o.p[0]), PY(o.p[1])); } } }
+  g.stroke(); g.fillStyle = '#a93226'; for (const { p } of cells.values()) { g.beginPath(); g.arc(PX(p[0]), PY(p[1]), 3.6, 0, 7); g.fill(); }
+}
+
+const code = document.getElementById('code');
+function words() {
+  const r = S.r.toFixed(2) + 'f', b = `box(p - V3(${S.box.x.toFixed(2)}f, ${S.box.y.toFixed(2)}f, 0), V3(2.1f, 1.15f, 1), 0.2f)`, s = `sphere(p - V3(${S.ball.x.toFixed(2)}f, ${S.ball.y.toFixed(2)}f, 0), 1.3f)`;
+  const [open, close] = { union: ['round_union', `, <b>${r}</b>`], sub: ['round_sub', `, <b>${r}</b>`], smin: ['smin', `, <b>${(2 * S.r).toFixed(2)}f</b>`], min: ['std::min', ''] }[S.op];
+  code.innerHTML = `float shape(V3 p) {\n    return <b>${open}</b>(${b},\n           ${' '.repeat(open.length + 1)}${s}${close});\n}`;
+}
+const again = () => { words(); if (!queued) { queued = true; requestAnimationFrame(draw); } };
+
+let held = null, off;
+const place = e => { const q = c.getBoundingClientRect(); return [X(e.clientX - q.left), Y(e.clientY - q.top)]; };
+c.addEventListener('pointerdown', e => { const [x, y] = place(e), ball = len(x - S.ball.x, y - S.ball.y) - R, bx = box(x - S.box.x, y - S.box.y); if (Math.min(ball, bx) > 0.35) return; held = ball < bx ? S.ball : S.box; off = [held.x - x, held.y - y]; c.setPointerCapture(e.pointerId); c.classList.add('held'); });
+c.addEventListener('pointermove', e => { if (!held) return; const [x, y] = place(e), mx = W / 2 / scale - 0.6; held.x = Math.max(-mx, Math.min(mx, x + off[0])); held.y = Math.max(-2, Math.min(2, y + off[1])); again(); });
+for (const n of ['pointerup', 'pointercancel']) c.addEventListener(n, () => { held = null; c.classList.remove('held'); });
+c.addEventListener('touchmove', e => { if (held) e.preventDefault(); }, { passive: false });
+document.getElementById('ops').addEventListener('change', e => { S.op = e.target.value; document.getElementById('r').disabled = S.op === 'min'; again(); });
+document.getElementById('r').addEventListener('input', e => { S.r = +e.target.value; again(); });
+document.getElementById('mesh').addEventListener('change', e => { S.mesh = e.target.checked; again(); });
+new ResizeObserver(again).observe(c); again();
+
+for (const p of document.querySelectorAll('.pair')) p.querySelector('input').addEventListener('input', e => p.style.setProperty('--cut', e.target.value + '%'));
+for (const b of document.querySelectorAll('.copy')) b.addEventListener('click', async () => {
+  const el = document.getElementById(b.dataset.from), was = b.textContent;
+  try { await navigator.clipboard.writeText(el.textContent); b.textContent = 'Copied'; } catch { const r = document.createRange(); r.selectNodeContents(el); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = 'Selected: press copy'; }
+  setTimeout(() => b.textContent = was, 1800);
+});
+</script>
+</body>
+</html>

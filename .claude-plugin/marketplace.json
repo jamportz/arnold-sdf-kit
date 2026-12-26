@@ -1,0 +1,12 @@
+{
+  "name": "arnold-sdf-kit",
+  "description": "A skill for modelling with distance functions and rendering in Arnold",
+  "owner": { "name": "jamportz" },
+  "plugins": [
+    {
+      "name": "arnold-sdf-kit",
+      "source": "./",
+      "description": "Model with signed distance functions and render in Arnold"
+    }
+  ]
+}
