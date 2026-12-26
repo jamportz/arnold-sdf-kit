@@ -6,6 +6,12 @@
 
 **Status: unfinished.** The simulation, glass, ice and dew are done. The milk still renders too dark. The picture comes from an earlier try at the lighting and coffee colour, which looks better than what the code here gives today. It is here for the fluid and for the nesting.
 
+<!-- video -->
+[![The clip, moving](https://raw.githubusercontent.com/jamportz/arnold-sdf-kit/main/docs/video/coffee.webp)](https://jamportz.github.io/arnold-sdf-kit/video/coffee.mp4)
+
+[Play the video](https://jamportz.github.io/arnold-sdf-kit/video/coffee.mp4): a small, rough test of the motion, in the same light as the picture.
+<!-- /video -->
+
 ```bash
 python3 coffee/pour.py 0.5 coffee/run      # the milk: 780 MB of frames, about 4 minutes on 16 cores
 python3 render.py coffee 101

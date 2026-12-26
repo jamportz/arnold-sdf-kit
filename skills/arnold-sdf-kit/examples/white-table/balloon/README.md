@@ -6,6 +6,12 @@
 
 **Status:** the simulation, the shot and test stills are done. The full clip hasn't been rendered.
 
+<!-- video -->
+[![The clip, moving](https://raw.githubusercontent.com/jamportz/arnold-sdf-kit/main/docs/video/balloon.webp)](https://jamportz.github.io/arnold-sdf-kit/video/balloon.mp4)
+
+[Play the video](https://jamportz.github.io/arnold-sdf-kit/video/balloon.mp4): a small, rough test of the motion.
+<!-- /video -->
+
 ```bash
 python3 balloon/water.py 0.75 balloon/run      # the water: 333 MB of frames, and best on 16 cores or more
 python3 render.py balloon 37
