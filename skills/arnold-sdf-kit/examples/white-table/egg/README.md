@@ -1,13 +1,13 @@
 # Frying egg
 
-![Frying egg: frame 236](egg.jpg)
+![Frying egg: frame 200](egg.jpg)
 
 **The white sets from the pan upwards while hot fat foams round it.**
 
 **Status:** finished, 240 frames. Three files, each building on the one before: heat and timing in [egg_heat.py](egg_heat.py), the shape of the white in [egg_white.py](egg_white.py), and the fat, foam, dirt and materials in [egg_shot.py](egg_shot.py).
 
 ```bash
-python3 render.py egg 236      # from the white-table folder
+python3 render.py egg 200      # from the white-table folder
 ```
 
 ## 1. Heat climbs through the white
